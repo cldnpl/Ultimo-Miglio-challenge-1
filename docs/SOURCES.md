@@ -4,6 +4,9 @@ What each source offers, how to get it, its licence and freshness, and what we m
 ([`REGOLE-CHALLENGE.md`](../REGOLE-CHALLENGE.md)). Checked by hand today with downloads and API calls in a scratch
 folder; nothing here is product code. All numbers are from 30 November 2026.
 
+**The organisers' useful resources:** all nine are used. What each one says and where it goes:
+[`CHALLENGE.md`](CHALLENGE.md). The ones that carry data or facts we use are detailed below.
+
 ## Trials open in Italy (needs 1 and 2)
 
 ### ClinicalTrials.gov API v2: the live source for «open now»
@@ -70,7 +73,50 @@ Every row shown to people names the active ingredient only: check it before show
   2025); ZIP files of members per country. «Individual patients cannot directly access ERNs»: the doctor refers them.
 - **OpenStreetMap** (ODbL) for maps and directions, with the attribution on screen.
 
-## The problem, in numbers (pitch)
-- EFPIA Patients W.A.I.T. Indicator 2025, an organisers' resource: Italy 393 days (median), EU median 532 days.
-  Say «circa 393 giorni» ([`docs/CHALLENGE.md`](CHALLENGE.md)).
-- The registry count above (4,092 studies recruiting in Italy) is re-computed on the day, with its date.
+## The wait for a new medicine (need 1, the pitch)
+EFPIA Patients W.A.I.T. Indicator 2025, an organisers' resource, read in full on 30 November:
+- Cohort: 168 innovative medicines with central EU marketing authorisation in 2021–2024, 36 countries, data correct to
+  5 January 2026.
+- Time to availability: the days between marketing authorisation and the date of availability to patients. For Italy,
+  the availability date is «the first date of availability on the public reimbursement list» (appendix).
+- **Italy: 393 days** (median; 10th fastest of 36, p. 18) and **79%** of the 168 medicines available (3rd, p. 12).
+  Europe: 532 days (median), 597 days (mean), 45% available; oncology 598 days and orphan medicines 525 days (European
+  medians, p. 27 and p. 36).
+- «Limited availability» in Italy: no reimbursement decision yet, but the medicine is dispensed «generally, via hospital
+  for a specific subpopulation, subject to medical advice», at no cost to the patient (appendix). «Cosa puoi fare
+  intanto, con il medico» explains these routes.
+- Say «circa 393 giorni»: the challenge page writes «in media», the report gives a median.
+
+## The trials, measured (the map and the pitch)
+From the registry data of 27 November 2026, computed on 30 November in a scratch folder (recompute on the day):
+- 2,228 interventional trials recruiting in Italy, with 7,269 recruiting sites; 1,098 trials (49%) with a company as
+  lead sponsor; 622 with an EU CT number.
+- Sites by area: North-West 39.9%, North-East 21.1%, Centre 23.7%, South 11.0%, Islands 4.4% (82 sites without a
+  resolved region). 771 trials recruit only in the North.
+- Trials with a recruiting site in each region: Lombardia 1,138, Lazio 754, Emilia-Romagna 592, Toscana 420, Veneto
+  411, Piemonte 370, Campania 362, Sicilia 226, Puglia 208, Liguria 203, Friuli-Venezia Giulia 156, Marche 108, Umbria
+  80, Sardegna 50, Abruzzo 36, Trentino-Alto Adige 34, Calabria 33, Molise 11, Basilicata 7, Valle d'Aosta 1. A trial
+  with sites in several regions counts in each.
+- Method: site city → region with ISTAT's list of Italian municipalities (open data), plus a small alias table for
+  English city names; the area shares are of sites with a resolved region.
+
+## Explaining trials: «La ricerca siamo noi»
+- https://laricercasiamonoi.accademiadeipazienti.org/: a single page run by the Accademia del Paziente Esperto EUPATI with
+  patient associations and research centres. Sections: «Dentro la ricerca» (what clinical research is, phases 1 to 4,
+  how patients are protected, «Come partecipare agli studi clinici», patient involvement), video series, testimonies,
+  infographics.
+- Facts we use: phase 1 with healthy volunteers, «tra 20 e 80»; phase 2 with patients, «tra 100 e 200»; phase 3 with
+  thousands; the placebo; informed consent explained by the doctor; the right to withdraw «in qualsiasi momento»;
+  «Spesso sono i medici che informano i pazienti sull'esistenza di studi clinici»; the EU portal (CTIS) as a route.
+- We write «Che cos'è uno studio clinico» in our own words, with the link. The page lists companies among its
+  supporters: we link to it and never reproduce their names or logos (rule 2).
+
+## Legal channels and reporting: «Attenzione alle scorciatoie», the bridge to the sister challenge
+- Ministry of Health, online sale of non-prescription medicines: online only medicines without a prescription, only
+  from authorised pharmacies and parapharmacies, with the common EU logo linked to the Ministry's list.
+- D.Lgs. 17/2014: the falsified-medicines directive in Italian law (distance selling, measures against illegal sites).
+- AIFA and Transcrime (CAPSULE, 2024): illegal ads recognised «solo il 43% delle volte in Italia».
+- AIFA, «Contrasto al crimine farmaceutico»: suspicious online sales are reported with AIFA's form («Segnalazione furti
+  di medicinali e casi sospetti», https://www.aifa.gov.it/segnalazione-furti-di-medicinali) to the certified address
+  qualita.prodotti@pec.aifa.gov.it; medicrime@aifa.gov.it is for thefts, not online sales. In the app, «Segnala ad
+  AIFA» links to the AIFA page.

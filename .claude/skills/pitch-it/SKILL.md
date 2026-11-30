@@ -24,6 +24,9 @@ one of the five criteria (`.claude/skills/jury-score/RUBRIC.md`).
 - **Never lead with a generated number.** Lead with the person or an official fact: «circa 393 giorni» (EFPIA,
   W.A.I.T. 2025: the median for Italy). Our own numbers (trials recruiting in Italy on the snapshot date, readability)
   go in «come sappiamo che funziona», each with its source and date.
+- **The organisers' resources are our evidence** (all nine, `docs/CHALLENGE.md`): W.A.I.T. for the wait,
+  ClinicalTrials.gov for the trials, «La ricerca siamo noi» for what a trial is, and AIFA, the Ministry and D.Lgs.
+  17/2014 for the bridge to the sister challenge: «una cura nuova non si compra online».
 - **Legal by design is a pitch point, not small print:** sponsor-blind, the doctor decides, no eligibility, no medicine
   suggestions, nothing leaves the phone, every sentence traceable to the registry, the 10 rules checked on every change.
 - Put the product's evidence in the repo (sources, numbers), never the team's jury scores (those stay in the chat); lead the page with the product.

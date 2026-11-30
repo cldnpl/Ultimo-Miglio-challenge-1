@@ -80,7 +80,8 @@ The chosen challenge: **«Ultimo Miglio: la cura a portata di mano»**. It asks 
 **Look at**
 - A1. Each of the three needs has a **real** feature that can be shown live.
 - A2. The 10 rules: followed and provable (each rule tied to a file, a test or a gate check).
-- A3. Official sources used and cited correctly (register, act, date), the organisers' resources included.
+- A3. Official sources used and cited correctly (register, act, date), and all nine of the organisers' useful resources
+  used where they fit (`docs/CHALLENGE.md`).
 - A4. Delivery: live prototype, public repository with a non-commercial licence, code built during the hackathon.
 
 | Score | Anchor |
