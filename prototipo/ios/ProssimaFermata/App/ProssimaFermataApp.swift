@@ -4,12 +4,14 @@ import SwiftUI
 struct ProssimaFermataApp: App {
     @StateObject private var live = ControlloLive()
     @StateObject private var chatbot = Chatbot()
+    @StateObject private var profili = ProfiloStore()
 
     var body: some Scene {
         WindowGroup {
             RadiceView()
                 .environmentObject(live)
                 .environmentObject(chatbot)
+                .environmentObject(profili)
         }
     }
 }
@@ -17,6 +19,7 @@ struct ProssimaFermataApp: App {
 struct RadiceView: View {
     @EnvironmentObject private var live: ControlloLive
     @EnvironmentObject private var chatbot: Chatbot
+    @EnvironmentObject private var profili: ProfiloStore
     @State private var scheda = UserDefaults.standard.string(forKey: "schermata") ?? "strada"
 
     var body: some View {
@@ -29,6 +32,12 @@ struct RadiceView: View {
                 .tag("chat")
         }
         .tint(.tappaCorpo)
+        // The system's text size always applies, up to the largest accessibility sizes; «testo grande» only raises the floor.
+        .dynamicTypeSize(profili.profilo.testoGrande ? .xxxLarge ... .accessibility5 : .xSmall ... .accessibility5)
+        .fullScreenCover(isPresented: Binding(get: { !profili.profilo.completato }, set: { _ in })) {
+            OnboardingView()
+                .environmentObject(profili)
+        }
         .task { await argomentiDiAvvio() }
     }
 

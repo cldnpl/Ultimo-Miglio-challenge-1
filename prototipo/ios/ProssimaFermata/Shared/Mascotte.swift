@@ -2,6 +2,12 @@ import SwiftUI
 
 extension Color {
     static let tappaCorpo = Color(red: 0x0E / 255, green: 0x7C / 255, blue: 0x66 / 255)
+    /// Green for text and outlines: AA (4.5:1) on white, on the light green tint and on dark backgrounds.
+    static let tappaTesto = Color(UIColor { t in
+        if t.userInterfaceStyle == .dark { return UIColor(red: 0x34 / 255, green: 0xC3 / 255, blue: 0xA2 / 255, alpha: 1) }
+        return t.accessibilityContrast == .high ? UIColor(red: 0x07 / 255, green: 0x4D / 255, blue: 0x3F / 255, alpha: 1)
+                                                : UIColor(red: 0x0B / 255, green: 0x6A / 255, blue: 0x57 / 255, alpha: 1)
+    })
     static let tappaCorpoChiaro = Color(red: 0x14 / 255, green: 0xA0 / 255, blue: 0x85 / 255)
     static let tappaScuro = Color(red: 0x1F / 255, green: 0x29 / 255, blue: 0x37 / 255)
     static let tappaGuance = Color(red: 0xF7 / 255, green: 0xA1 / 255, blue: 0xA1 / 255)

@@ -19,6 +19,10 @@ targets:
       - path: ProssimaFermata/Shared
       - path: ../shared/contenuti.json
         buildPhase: resources
+      - path: ../shared/reparti.json
+        buildPhase: resources
+      - path: ../shared/trattamenti.json
+        buildPhase: resources
     info:
       path: ProssimaFermata/App/Info.plist
       properties:

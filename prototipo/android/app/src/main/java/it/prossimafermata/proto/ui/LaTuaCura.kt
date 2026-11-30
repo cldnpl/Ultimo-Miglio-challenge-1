@@ -38,6 +38,9 @@ import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -50,6 +53,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -85,6 +89,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import it.prossimafermata.proto.Contenuti
+import it.prossimafermata.proto.DatiOnboarding
+import it.prossimafermata.proto.Profilo
+import it.prossimafermata.proto.Ricerche
+import it.prossimafermata.proto.SezioneCure
+import it.prossimafermata.proto.SezioneDove
+import it.prossimafermata.proto.Schermata
 import it.prossimafermata.proto.Fermata
 import it.prossimafermata.proto.Intanto
 import it.prossimafermata.proto.Passo
@@ -118,7 +128,20 @@ fun LaTuaCura(vm: ProtoViewModel, modifier: Modifier = Modifier) {
             .padding(top = 4.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Intestazione(c, ultimo = vm.passo == vm.viaggio.ultimoPasso, vm::passoSuccessivo, vm::ricomincia)
+        Intestazione(ultimo = vm.passo == vm.viaggio.ultimoPasso, vm::passoSuccessivo, vm::ricomincia, { vm.rifaiOnboarding() })
+        c.onboarding?.let { o ->
+            LaunchedEffect(vm.profilo) { vm.caricaPerTe() }
+            PerTeScheda(
+                o, vm.profilo, vm.perTe, vm.dove, vm.cure, vm.perTeCarica,
+                onChiedi = { domanda -> vm.schermata = Schermata.CHAT; vm.chiedi(domanda) },
+            ) { vm.rifaiOnboarding() }
+        }
+        Text(
+            "${c.esempio.principioAttivo} · ${c.esempio.etichetta}",
+            Modifier.padding(top = 4.dp, start = 4.dp),
+            style = MaterialTheme.typography.bodySmall,
+            color = Colori.TestoTenue,
+        )
         SchedaPasso(c, vm.passo)
         vm.viaggio.tempo(vm.passo, oggi)?.let {
             Text(it, Modifier.padding(horizontal = 4.dp), style = MaterialTheme.typography.bodyLarge)
@@ -150,29 +173,31 @@ private fun servePermesso(ctx: Context) = Build.VERSION.SDK_INT >= Build.VERSION
     ContextCompat.checkSelfPermission(ctx, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
 
 @Composable
-private fun Intestazione(c: Contenuti, ultimo: Boolean, onPassoSuccessivo: () -> Unit, onRicomincia: () -> Unit) {
-    Row(verticalAlignment = Alignment.Top) {
-        Column(Modifier.weight(1f).padding(top = 8.dp)) {
-            Text(stringResource(R.string.titolo_cura), style = MaterialTheme.typography.headlineMedium)
-            Text(
-                "${c.esempio.principioAttivo} · ${c.esempio.etichetta}",
-                style = MaterialTheme.typography.bodySmall,
-                color = Colori.TestoTenue,
-            )
-        }
-        MenuDemo(ultimo, onPassoSuccessivo, onRicomincia)
+private fun Intestazione(ultimo: Boolean, onPassoSuccessivo: () -> Unit, onRicomincia: () -> Unit, onRifai: () -> Unit) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Text(
+            stringResource(R.string.titolo_cura),
+            Modifier.weight(1f).padding(top = 8.dp),
+            style = MaterialTheme.typography.headlineMedium,
+        )
+        MenuDemo(ultimo, onPassoSuccessivo, onRicomincia, onRifai)
     }
 }
 
-/** The demo controls stay out of the way: a «Demo» menu, never buttons on the screen. */
+/** The overflow menu: redo the onboarding, and the demo controls, which never sit on the screen. */
 @Composable
-private fun MenuDemo(ultimo: Boolean, onPassoSuccessivo: () -> Unit, onRicomincia: () -> Unit) {
+private fun MenuDemo(ultimo: Boolean, onPassoSuccessivo: () -> Unit, onRicomincia: () -> Unit, onRifai: () -> Unit) {
     var aperto by remember { mutableStateOf(false) }
     Box {
         IconButton(onClick = { aperto = true }) {
-            Icon(Icons.Filled.MoreVert, contentDescription = stringResource(R.string.demo), tint = Colori.TestoTenue)
+            Icon(Icons.Filled.MoreVert, contentDescription = stringResource(R.string.menu), tint = Colori.TestoTenue)
         }
         DropdownMenu(expanded = aperto, onDismissRequest = { aperto = false }, containerColor = Color.White) {
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.rifai_onboarding), style = MaterialTheme.typography.bodyLarge) },
+                onClick = { aperto = false; onRifai() },
+            )
+            HorizontalDivider(color = Colori.Bordo)
             Text(
                 stringResource(R.string.demo),
                 Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
@@ -306,6 +331,112 @@ private fun EtichettePassi(passi: List<Passo>, indice: Int) {
                 t.placeRelative((centro - t.width / 2f).roundToInt().coerceIn(0, max(0, larghezza - t.width)), 0)
             }
         }
+    }
+}
+
+/**
+ * «Per te»: the onboarding's answers on the home, with the open studies on the person's illness from the public
+ * registry, nearest first and within the distance chosen (as iOS PerTe.swift); always «decide il tuo medico».
+ */
+@Composable
+private fun PerTeScheda(
+    o: DatiOnboarding,
+    profilo: Profilo?,
+    esito: Ricerche.PerTeEsito?,
+    dove: SezioneDove?,
+    cure: SezioneCure?,
+    carica: Boolean,
+    onChiedi: (String) -> Unit,
+    onAggiungi: () -> Unit,
+) {
+    val titolo = o.perTe.titoli.getOrElse(profilo?.perChi ?: 0) { o.perTe.titoli.first() }
+    val malattia = profilo?.malattia
+    val regione = profilo?.regione
+    Surface(
+        shape = RoundedCornerShape(24.dp),
+        color = Colori.TealTenue,
+        border = BorderStroke(1.dp, Colori.TealScuro),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(titolo, style = MaterialTheme.typography.titleLarge, color = Colori.TealScuro)
+            if (malattia != null) {
+                Text(
+                    listOfNotNull(malattia, regione).joinToString(" · "),
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = Colori.Inchiostro,
+                )
+                if (carica) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 3.dp, color = Colori.Teal)
+                        Spacer(Modifier.width(10.dp))
+                        Text(o.perTe.cerca.replace("{malattia}", malattia), style = MaterialTheme.typography.bodyLarge)
+                    }
+                } else if (esito != null) {
+                    Text(esito.testo, style = MaterialTheme.typography.bodyLarge)
+                    esito.siti.forEach { SitoLink(it) }
+                }
+                Text(o.perTe.medico, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, color = Colori.TealScuro)
+                val domanda = if (regione != null) stringResource(R.string.cura_per_regione, malattia, regione)
+                else stringResource(R.string.cura_per, malattia)
+                Button(
+                    onClick = { onChiedi(domanda) },
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+                    shape = RoundedCornerShape(18.dp),
+                ) {
+                    Text(domanda, style = MaterialTheme.typography.labelLarge)
+                }
+                cure?.let { SezioneCureAutorizzate(it) }
+                dove?.let { SezioneDoveCurarsi(it) }
+            } else {
+                Text(o.perTe.senzaMalattia, style = MaterialTheme.typography.bodyLarge)
+                OutlinedButton(
+                    onClick = onAggiungi,
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+                    shape = RoundedCornerShape(18.dp),
+                    border = BorderStroke(1.5.dp, Colori.TealScuro),
+                ) {
+                    Text(o.perTe.aggiungi, style = MaterialTheme.typography.labelLarge, color = Colori.TealScuro)
+                }
+            }
+        }
+    }
+}
+
+/**
+ * «Cure autorizzate»: how many medicines authorised in Europe have the illness among their indications, how many are
+ * on sale in Italy and how many the national health service pays for. Counts only, never a medicine's name.
+ */
+@Composable
+private fun SezioneCureAutorizzate(s: SezioneCure) {
+    Column(Modifier.fillMaxWidth().padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        HorizontalDivider(color = Colori.Teal.copy(alpha = 0.4f))
+        Text(s.titolo, style = MaterialTheme.typography.titleLarge, color = Colori.TealScuro)
+        s.righe.forEach { Text(it, style = MaterialTheme.typography.bodyLarge) }
+        Text(s.limite, style = MaterialTheme.typography.bodySmall, color = Colori.TestoTenue)
+        s.fonti.forEach { FonteLink(it) }
+    }
+}
+
+/**
+ * «Dove ci si cura in Italia»: the wards that usually treat the illness and how many hospitals have them in the
+ * person's region and in which towns, from the Ministry of Health's open data; no hospital names; the doctor decides.
+ */
+@Composable
+private fun SezioneDoveCurarsi(s: SezioneDove) {
+    Column(Modifier.fillMaxWidth().padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        HorizontalDivider(color = Colori.Teal.copy(alpha = 0.4f))
+        Text(s.titolo, style = MaterialTheme.typography.titleLarge, color = Colori.TealScuro)
+        s.reparti?.let { Text(it, style = MaterialTheme.typography.bodyLarge) }
+        s.righe.forEach { riga ->
+            Row(verticalAlignment = Alignment.Top) {
+                Box(Modifier.padding(top = 9.dp).size(8.dp).background(Colori.Teal, CircleShape))
+                Spacer(Modifier.width(10.dp))
+                Text(riga, style = MaterialTheme.typography.bodyLarge)
+            }
+        }
+        Text(s.medico, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, color = Colori.TealScuro)
+        FonteLink(s.fonte)
     }
 }
 

@@ -25,6 +25,14 @@ data class Contenuti(
     val nonSo: String,
     val suggerimenti: List<String>,
     val prove: List<Prova> = emptyList(),
+    val onboarding: DatiOnboarding? = null,
+    /** Italian illness names → the registry's English terms: the fallback when the on-device model is not there. */
+    val dizionario: Map<String, String> = emptyMap(),
+    val ai: DatiAi? = null,
+    /** «Dove ci si cura in Italia»: ordered rules, the illness's words → official specialty codes. */
+    val specialita: List<RegolaSpecialita> = emptyList(),
+    val dove: DatiDove? = null,
+    val trattamenti: DatiTrattamenti? = null,
 ) {
     companion object {
         private val json = Json { ignoreUnknownKeys = true }
@@ -62,14 +70,124 @@ data class Contenuti(
     val risposta: String,
     val azione: String? = null,
     val fonte: Fonte? = null,
+    val altreFonti: List<Fonte> = emptyList(),
 )
 
-/**
- * «C'è una cura per…?»: on iOS a search of the public trial registry. This app never uses the network, so it only
- * needs the pattern (to route like the other platforms) and the registry as the source; the templates are ignored.
- */
-@Serializable data class Ricerca(val schema: String, val fonte: Fonte)
+/** «C'è una cura per…?»: a live search of the public trial registry, with these texts. */
+@Serializable data class Ricerca(
+    val schema: String,
+    val fonte: Fonte,
+    val nessuno: String = "",
+    val allargo: String = "",
+    val italia: String = "",
+    val estero: String = "",
+    val vicino: String = "",
+    val vicinoZona: String = "",
+    val chiediRegione: String = "",
+    val chiusura: String = "",
+    val privacy: String = "",
+    val nonCapito: String = "",
+    val errore: String = "",
+)
 
-@Serializable data class Voce(val id: String, val parole: List<String>, val risposta: String, val fonte: Fonte? = null)
+/** The instructions for the on-device model (Gemini Nano). */
+@Serializable data class DatiAi(
+    val capisci: String,
+    val capisciFormato: String,
+    val riformula: String,
+    val prefissoMalattia: String,
+)
+
+@Serializable data class Voce(val id: String, val parole: List<String>, val risposta: String, val fonte: Fonte? = null, val altreFonti: List<Fonte> = emptyList())
 
 @Serializable data class Prova(val domanda: String, val atteso: String)
+
+/** The first-launch chat with Tappa: five questions, answers kept on the phone only. */
+@Serializable data class DatiOnboarding(
+    val intro: List<String>,
+    val iniziamo: String,
+    val salta: String,
+    val domande: List<DomandaOnboarding>,
+    val commenti: Map<String, String>,
+    val conferma: String,
+    val confermaSi: String,
+    val confermaNo: String,
+    val nonCapita: String,
+    val sintomi: String,
+    val fine: String,
+    val riepilogo: String,
+    val inizia: String,
+    val privacy: String,
+    val perTe: PerTe,
+    val accessibilita: AccessibilitaOnboarding = AccessibilitaOnboarding(),
+) {
+    fun domanda(id: String): DomandaOnboarding = domande.first { it.id == id }
+}
+
+/** What TalkBack says in the onboarding (onboarding.accessibilita), the same strings as iOS VoiceOver. */
+@Serializable data class AccessibilitaOnboarding(
+    val tappaDice: String = "{testo}",
+    val haiRisposto: String = "{testo}",
+    val progresso: String = "{n} / {totale}",
+    val benvenuto: String = "",
+    val scrive: String = "",
+    val saltaAiuto: String = "",
+    val campoMalattia: String = "",
+    val campoAiuto: String = "",
+    val invia: String = "",
+    val regioniAiuto: String = "",
+    val chiama112: String = "",
+    val riepilogo: String = "",
+)
+
+@Serializable data class DomandaOnboarding(
+    val id: String,
+    val testo: String,
+    val aiuto: String? = null,
+    val risposte: List<String>,
+    /** The distance question without a region: another wording and only some answers (indexes into [risposte]). */
+    val testoSenzaRegione: String? = null,
+    val risposteSenzaRegione: List<Int>? = null,
+)
+
+/** The «Per te» card on the home: the live search on the person's illness. */
+@Serializable data class PerTe(
+    val titoli: List<String>,
+    val medico: String,
+    val senzaMalattia: String,
+    val aggiungi: String,
+    val cerca: String = "",
+    val trovati: String = "",
+    val entro: String = "",
+    val nessunoItalia: String = "",
+    val nessuno: String = "",
+    val vicino: String = "",
+    val vicinoZona: String = "",
+    val senzaTermine: String = "",
+)
+
+@Serializable data class RegolaSpecialita(val parole: List<String>, val codici: List<String>)
+
+@Serializable data class DatiDove(
+    val titolo: String,
+    val reparti: String,
+    val riga: String,
+    val rigaNessuno: String,
+    val rigaItalia: String,
+    val senzaRegione: String,
+    val nonSo: String,
+    val medico: String,
+    val fonte: Fonte,
+)
+
+/** «Cure autorizzate» on the «Per te» card: counts only, never a medicine's name. */
+@Serializable data class DatiTrattamenti(
+    val titolo: String,
+    val trovati: String,
+    val italia: String,
+    val nessuno: String,
+    val senzaTermine: String,
+    val limite: String,
+    val medico: String,
+    val fonti: List<Fonte>,
+)

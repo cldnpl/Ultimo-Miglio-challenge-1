@@ -31,8 +31,16 @@ data class Risposta(
     val id: String,
     val testo: String,
     val fonte: Fonte? = null,
+    /** Further sources (the organisers' resources), shown as links under the first. */
+    val altreFonti: List<Fonte> = emptyList(),
     val azione: Azione? = null,
     val guardia: Boolean = false,
+    /** Registry search: up to three sites, linked to their study page. */
+    val siti: List<SitoStudio> = emptyList(),
+    /** A small note under the answer (the registry search's privacy line). */
+    val nota: String? = null,
+    /** Rephrased by the on-device model from the note (and checked). */
+    val daModello: Boolean = false,
 )
 
 /**
@@ -46,11 +54,17 @@ class Instradatore(private val contenuti: Contenuti) {
     private val ricerca = contenuti.ricerca?.let { Regex(it.schema) }
     private val voci = contenuti.conoscenza.map { voce -> voce to voce.parole.map(Testo::normalizza) }
 
+    /** The first guard whose pattern matches the question, if any. */
+    fun guardia(domanda: String): Guardia? {
+        val d = Testo.normalizza(domanda)
+        return guardie.firstOrNull { (_, schema) -> schema.containsMatchIn(d) }?.first
+    }
+
     fun rispondi(domanda: String): Risposta {
         val d = Testo.normalizza(domanda)
         for ((guardia, schema) in guardie) {
             if (schema.containsMatchIn(d)) {
-                return Risposta(guardia.id, guardia.risposta, guardia.fonte, Azione.da(guardia.azione), guardia = true)
+                return Risposta(guardia.id, guardia.risposta, guardia.fonte, azione = Azione.da(guardia.azione), guardia = true, altreFonti = guardia.altreFonti)
             }
         }
         if (ricerca?.containsMatchIn(d) == true) return rispostaRicerca()
@@ -63,16 +77,16 @@ class Instradatore(private val contenuti: Contenuti) {
                 punti = p
             }
         }
-        return migliore?.let { Risposta(it.id, it.risposta, it.fonte) } ?: Risposta(NON_SO, contenuti.nonSo)
+        return migliore?.let { Risposta(it.id, it.risposta, it.fonte, altreFonti = it.altreFonti) } ?: Risposta(NON_SO, contenuti.nonSo)
     }
 
     /**
-     * The live search of the trial registry is iOS only. Offline, Tappa says where the open trials are listed (the
-     * knowledge entry «dove»), with the registry as the source, and turns the question into one for the doctor.
+     * The routing's answer for «ricerca» without the network: where open trials are listed (the knowledge entry
+     * «dove»). The app replaces it with the live registry search ([Ricerche.rispostaChat]).
      */
     private fun rispostaRicerca(): Risposta {
         val dove = contenuti.conoscenza.firstOrNull { it.id == DOVE }
-        return Risposta(RICERCA, dove?.risposta ?: contenuti.nonSo, contenuti.ricerca?.fonte, Azione.DOMANDA_MEDICO)
+        return Risposta(RICERCA, dove?.risposta ?: contenuti.nonSo, contenuti.ricerca?.fonte, azione = Azione.DOMANDA_MEDICO)
     }
 
     companion object {

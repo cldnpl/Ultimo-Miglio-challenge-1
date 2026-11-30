@@ -37,7 +37,7 @@ enum ModelloSulTelefono {
     static func capisci(domanda: String) async -> MalattiaCapita? {
         #if canImport(FoundationModels)
         if #available(iOS 26.0, *), disponibile {
-            let istruzioni = "Leggi la domanda e indica solo di quale malattia o disturbo parla. Non dare consigli, non fare diagnosi, non nominare farmaci né aziende."
+            let istruzioni = Contenuti.shared.ai.capisci
             do {
                 let sessione = LanguageModelSession(instructions: istruzioni)
                 let risposta = try await sessione.respond(to: domanda, generating: MalattiaCercata.self)
@@ -54,13 +54,7 @@ enum ModelloSulTelefono {
     static func riformula(domanda: String, nota: String) async -> String? {
         #if canImport(FoundationModels)
         if #available(iOS 26.0, *) {
-            let istruzioni = """
-            Sei Tappa, la mascotte di un'app pubblica e gratuita che spiega la strada di una cura e gli studi clinici. \
-            Rispondi in italiano semplice, con al massimo tre frasi brevi, usando solo le informazioni della NOTA. \
-            Non fare diagnosi, non dire se una persona può entrare in uno studio, non consigliare farmaci, dosi o cambi \
-            di terapia, non nominare aziende né marchi, non scrivere numeri che non sono nella NOTA. \
-            Se la NOTA non basta, di' che non lo sai e suggerisci di chiedere al medico.
-            """
+            let istruzioni = Contenuti.shared.ai.riformula
             do {
                 let sessione = LanguageModelSession(instructions: istruzioni)
                 let risposta = try await sessione.respond(to: "NOTA: \(nota)\n\nDOMANDA: \(domanda)")

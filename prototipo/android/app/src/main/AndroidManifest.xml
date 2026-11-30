@@ -1,12 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <!-- The Live Update. Notifications are asked for at run time on Android 13 and later.
          POST_PROMOTED_NOTIFICATIONS (a normal, install-time permission) is in the SDK's android-36.1 platform, not in
          the android-36 stubs we compile against, and Android 16 QPR2 requires it for promotion; older versions
-         ignore it. There is no INTERNET permission: the app never uses the network. -->
+         ignore it. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
+    <!-- The live search of the public trial registry (ClinicalTrials.gov): only the illness's English name is sent,
+         never the region, the profile or the question. Everything else stays on the phone. -->
+    <uses-permission android:name="android.permission.INTERNET" />
 
     <application
         android:allowBackup="false"
@@ -27,5 +31,15 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- ML Kit (Gemini Nano) ships Google's datatransport, which uploads SDK usage logs. Without its upload
+             backend those logs are dropped on the phone: no analytics, and only the registry query leaves it. -->
+        <service
+            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
+            tools:node="merge">
+            <meta-data
+                android:name="backend:com.google.android.datatransport.cct.CctBackendFactory"
+                tools:node="remove" />
+        </service>
     </application>
 </manifest>

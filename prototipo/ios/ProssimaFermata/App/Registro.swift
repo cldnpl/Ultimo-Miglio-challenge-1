@@ -72,12 +72,25 @@ enum Registro {
         "Geneva": "Ginevra", "Zurich": "Zurigo", "Munich": "Monaco di Baviera", "Lisbon": "Lisbona", "London": "Londra",
     ]
 
+    /// The registry's coordinates are sometimes wrong (on 30 November it put a Milan centre in Umbria). For the regional
+    /// capitals we know where the city is: if the registry's point is more than 50 km away, the city's own point wins.
+    private static let capitali: [String: (Double, Double)] = ["l aquila": (42.3498, 13.3995), "potenza": (40.6404, 15.8056), "catanzaro": (38.9098, 16.5877), "napoli": (40.8518, 14.2681), "bologna": (44.4949, 11.3426), "trieste": (45.6495, 13.7768), "roma": (41.9028, 12.4964), "genova": (44.4056, 8.9463), "milano": (45.4642, 9.19), "ancona": (43.6158, 13.5189), "campobasso": (41.5603, 14.6627), "torino": (45.0703, 7.6869), "bari": (41.1171, 16.8719), "cagliari": (39.2238, 9.1217), "palermo": (38.1157, 13.3615), "firenze": (43.7696, 11.2558), "trento": (46.0748, 11.1217), "perugia": (43.1107, 12.3908), "aosta": (45.7375, 7.3154), "venezia": (45.4408, 12.3155)]
+
+    static func coordinate(citta: String, lat: Double?, lon: Double?) -> (Double, Double)? {
+        if let nota = capitali[Testo.normalizza(citta)] {
+            if let lat, let lon, distanza(lat, lon, nota.0, nota.1) <= 50 { return (lat, lon) }
+            return nota
+        }
+        if let lat, let lon { return (lat, lon) }
+        return nil
+    }
+
     static func cerca(_ termine: String, campo: String, da origine: Regioni.Regione?) async throws -> EsitoRegistro {
         guard var componenti = URLComponents(string: "https://clinicaltrials.gov/api/v2/studies") else { throw URLError(.badURL) }
         componenti.queryItems = [
             URLQueryItem(name: campo, value: termine),
             URLQueryItem(name: "filter.overallStatus", value: "RECRUITING|NOT_YET_RECRUITING"),
-            URLQueryItem(name: "pageSize", value: "200"),
+            URLQueryItem(name: "pageSize", value: "1000"),
             URLQueryItem(name: "countTotal", value: "true"),
             URLQueryItem(name: "fields", value: "NCTId,LocationCountry,LocationCity,LocationStatus,LocationGeoPoint"),
         ]
@@ -98,11 +111,14 @@ enum Registro {
                 if let stato = luogo["status"] as? String, stato != "RECRUITING", stato != "NOT_YET_RECRUITING" { continue }
                 let paese = luogo["country"] as? String ?? ""
                 perPaese[paese, default: []].insert(nct)
-                var km: Int?
-                if let o = origine, let g = luogo["geoPoint"] as? [String: Any], let lat = g["lat"] as? Double, let lon = g["lon"] as? Double {
-                    km = distanza(o.lat, o.lon, lat, lon)
-                }
                 let citta = luogo["city"] as? String ?? ""
+                let g = luogo["geoPoint"] as? [String: Any]
+                var km: Int?
+                if let o = origine, paese == "Italy" || g != nil,
+                   let punto = paese == "Italy" ? coordinate(citta: cittaItaliano[citta] ?? citta, lat: g?["lat"] as? Double, lon: g?["lon"] as? Double)
+                                                : (g?["lat"] as? Double).flatMap { la in (g?["lon"] as? Double).map { (la, $0) } } {
+                    km = distanza(o.lat, o.lon, punto.0, punto.1)
+                }
                 siti.append(SitoStudio(nct: nct, citta: cittaItaliano[citta] ?? citta, paese: paesiItaliano[paese] ?? paese,
                                        inItalia: paese == "Italy", km: km))
             }

@@ -1,6 +1,12 @@
 package it.prossimafermata.proto.ui
 
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.ui.draw.alpha
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -55,7 +61,8 @@ import it.prossimafermata.proto.Risposta
 
 /**
  * «Chiedi a Tappa»: the greeting and big question buttons first, short answers from the official sources with the
- * source in small text, the guards' actions (112, AIFA, a question for the doctor). One column, nothing sent anywhere.
+ * source in small text, the guards' actions (112, AIFA, a question for the doctor). «C'è una cura per…?» searches
+ * the public registry (only the illness's English name is sent); with Gemini Nano the knowledge answers are rephrased.
  */
 @Composable
 fun Chat(vm: ProtoViewModel, modifier: Modifier = Modifier) {
@@ -63,15 +70,18 @@ fun Chat(vm: ProtoViewModel, modifier: Modifier = Modifier) {
     var testo by rememberSaveable { mutableStateOf("") }
     val lista = rememberLazyListState()
     val chieste = vm.messaggi.mapNotNull { (it as? Messaggio.DallaPersona)?.testo }.toSet()
-    val proposte = c.suggerimenti.filter { it !in chieste }
+    // With an illness from the onboarding, the first big question searches for it.
+    val malattia = vm.profilo?.malattia
+    val cerca = malattia?.let { stringResource(R.string.cerca_studi, it) }
+    val proposte = (listOfNotNull(cerca) + c.suggerimenti).filter { it !in chieste }
     val invia = { domanda: String ->
         vm.chiedi(domanda)
         testo = ""
     }
 
     // Items: title, greeting, the messages, the questions still to ask. After an answer, show it with its question.
-    LaunchedEffect(vm.messaggi.size) {
-        if (vm.messaggi.size >= 2) lista.animateScrollToItem(vm.messaggi.size)
+    LaunchedEffect(vm.messaggi.size, vm.pensando) {
+        if (vm.messaggi.isNotEmpty()) lista.animateScrollToItem(if (vm.pensando) vm.messaggi.size + 1 else vm.messaggi.size)
     }
 
     Column(modifier.fillMaxSize()) {
@@ -81,7 +91,7 @@ fun Chat(vm: ProtoViewModel, modifier: Modifier = Modifier) {
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            item { IntestazioneChat() }
+            item { IntestazioneChat(vm.modelloDisponibile) }
             item { BollaTappa(Risposta("saluto", c.mascotte.saluto), null, Umore.FESTA) }
             items(vm.messaggi) { m ->
                 when (m) {
@@ -93,21 +103,40 @@ fun Chat(vm: ProtoViewModel, modifier: Modifier = Modifier) {
                     )
                 }
             }
-            if (proposte.isNotEmpty()) item { Proposte(proposte, invia) }
+            if (vm.pensando) item { Pensa() }
+            if (proposte.isNotEmpty() && !vm.pensando) item { Proposte(proposte, invia) }
         }
         CampoDomanda(testo, { testo = it }) { invia(testo) }
     }
 }
 
+/** «…» while Tappa searches the registry or the on-device model writes. */
 @Composable
-private fun IntestazioneChat() {
+private fun Pensa() {
+    val alfa by rememberInfiniteTransition(label = "pensa").animateFloat(
+        initialValue = 0.3f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(350), RepeatMode.Reverse),
+        label = "pensa",
+    )
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Mascotte(Umore.PENSIERO, Modifier.size(44.dp))
+        Spacer(Modifier.width(8.dp))
+        Surface(shape = RoundedCornerShape(topStart = 4.dp, topEnd = 22.dp, bottomEnd = 22.dp, bottomStart = 22.dp), color = Color.White, border = BorderStroke(1.dp, Colori.Bordo)) {
+            Text("…", Modifier.padding(horizontal = 20.dp, vertical = 8.dp).alpha(alfa), style = MaterialTheme.typography.headlineSmall, color = Colori.TestoTenue)
+        }
+    }
+}
+
+@Composable
+private fun IntestazioneChat(conAi: Boolean) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(stringResource(R.string.titolo_chat), style = MaterialTheme.typography.headlineMedium)
         Surface(shape = RoundedCornerShape(50), color = Colori.TealTenue) {
             Row(Modifier.padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Filled.CheckCircle, contentDescription = null, tint = Colori.Teal, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(6.dp))
-                Text(stringResource(R.string.badge_fonti), style = MaterialTheme.typography.labelMedium, color = Colori.TealScuro)
+                Text(stringResource(if (conAi) R.string.badge_fonti_ai else R.string.badge_fonti), style = MaterialTheme.typography.labelMedium, color = Colori.TealScuro)
             }
         }
     }
@@ -140,7 +169,7 @@ private fun BollaTappa(r: Risposta, domanda: String?, umore: Umore) {
                     Azione.SEGNALA_AIFA -> r.fonte?.let { fonte ->
                         OutlinedButton(
                             onClick = { apriLink(ctx, fonte.url) },
-                            border = BorderStroke(1.5.dp, Colori.Teal),
+                            border = BorderStroke(1.5.dp, Colori.TealScuro),
                             modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
                         ) {
                             Text(stringResource(R.string.segnala_aifa), style = MaterialTheme.typography.labelLarge, color = Colori.TealScuro)
@@ -149,7 +178,13 @@ private fun BollaTappa(r: Risposta, domanda: String?, umore: Umore) {
                     Azione.DOMANDA_MEDICO -> if (domanda != null) NotaMedico(domanda)
                     null -> Unit
                 }
+                r.siti.forEach { SitoLink(it) }
                 r.fonte?.let { FonteLink(it) }
+                r.altreFonti.forEach { FonteLink(it) }
+                if (r.daModello) {
+                    Text(stringResource(R.string.riformulato), style = MaterialTheme.typography.bodySmall, color = Colori.TestoTenue)
+                }
+                r.nota?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Colori.TestoTenue) }
             }
         }
     }
@@ -189,7 +224,7 @@ private fun Proposte(proposte: List<String>, invia: (String) -> Unit) {
                 onClick = { invia(domanda) },
                 modifier = Modifier.fillMaxWidth().heightIn(min = 58.dp),
                 shape = RoundedCornerShape(18.dp),
-                border = BorderStroke(1.5.dp, Colori.Teal),
+                border = BorderStroke(1.5.dp, Colori.TealScuro),
                 colors = ButtonDefaults.outlinedButtonColors(containerColor = Color.White, contentColor = Colori.TealScuro),
                 contentPadding = PaddingValues(horizontal = 18.dp, vertical = 12.dp),
             ) {
