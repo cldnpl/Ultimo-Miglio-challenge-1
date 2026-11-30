@@ -1,0 +1,10 @@
+.DS_Store
+data/raw/
+xcuserdata/
+DerivedData/
+node_modules/
+.env
+.env.*
+# team-only scoring notes: scores stay in the chat, never in the repository
+run/judges/
+run/packets/
