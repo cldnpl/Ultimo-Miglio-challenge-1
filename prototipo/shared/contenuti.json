@@ -1,0 +1,459 @@
+{
+  "versione": 1,
+  "nota": "Contenuti condivisi dai prototipi iOS e Android. L'esempio usa dati di prova: principio attivo e date sono inventati.",
+  "app": "Prossima Fermata",
+  "avvertenza": "Tappa non è un medico: per ogni dubbio chiedi al medico o al farmacista. In emergenza chiama il 112.",
+  "mascotte": {
+    "nome": "Tappa",
+    "saluto": "Ciao, sono Tappa! Ti dico a che punto è una cura nuova. Per ogni dubbio, chiedi al tuo medico."
+  },
+  "esempio": {
+    "principioAttivo": "esempiomab",
+    "etichetta": "Esempio con dati di prova",
+    "okEuropeo": "2026-04-30",
+    "passo": 2
+  },
+  "passi": [
+    {
+      "id": "studi",
+      "breve": "Studi",
+      "titolo": "In studio",
+      "umore": "pensiero",
+      "tappe": [
+        "studi"
+      ],
+      "frase": "La cura è ancora in studio: la provano persone volontarie, con regole severe."
+    },
+    {
+      "id": "europa",
+      "breve": "Europa",
+      "titolo": "In esame in Europa",
+      "umore": "pensiero",
+      "tappe": [
+        "ema"
+      ],
+      "frase": "Gli esperti europei controllano i risultati degli studi."
+    },
+    {
+      "id": "italia",
+      "breve": "Italia",
+      "titolo": "In esame in Italia",
+      "umore": "attesa",
+      "tappe": [
+        "ue",
+        "aifa"
+      ],
+      "frase": "L'Europa l'ha autorizzata. Ora l'Italia decide se il Servizio sanitario la paga."
+    },
+    {
+      "id": "disponibile",
+      "breve": "Disponibile",
+      "titolo": "Disponibile in Italia",
+      "umore": "festa",
+      "tappe": [
+        "gu",
+        "regione",
+        "centro",
+        "medico"
+      ],
+      "frase": "L'Italia ha detto sì. Ora arriva negli ospedali: chiedi al tuo medico se fa per te."
+    }
+  ],
+  "tempo": "L'Europa l'ha autorizzata {mesi} fa. In Italia di solito ci vuole poco più di un anno.",
+  "riferimento": {
+    "giorni": 393,
+    "testo": "In Italia di solito ci vuole poco più di un anno.",
+    "dettaglio": "Dall'autorizzazione europea a quando il Servizio sanitario paga la cura passano di solito circa 393 giorni.",
+    "fonte": {
+      "nome": "EFPIA, Patients W.A.I.T. Indicator 2025, valore mediano",
+      "url": "https://www.efpia.eu/media/mnfdwzax/efpia-patients-wait-indicator-2025.pdf"
+    }
+  },
+  "intanto": {
+    "titolo": "Cosa posso fare intanto?",
+    "testo": "Parlane con il tuo medico. Conosce la tua storia e sa se ci sono studi clinici aperti o altre strade previste dalla legge.",
+    "domande": [
+      "Ci sono studi clinici aperti per la mia malattia?",
+      "Ci sono strade previste dalla legge per averla prima?",
+      "Cosa posso fare nel frattempo?"
+    ]
+  },
+  "dettagliTitolo": "Come funziona il viaggio di una cura",
+  "tappe": [
+    {
+      "id": "studi",
+      "breve": "Studi",
+      "titolo": "Studi clinici",
+      "testo": "La cura viene provata sulle persone, in tre fasi e con regole severe.",
+      "umore": "pensiero"
+    },
+    {
+      "id": "ema",
+      "breve": "EMA",
+      "titolo": "Valutazione europea",
+      "testo": "L'Agenzia europea per i medicinali controlla i risultati degli studi.",
+      "umore": "pensiero"
+    },
+    {
+      "id": "ue",
+      "breve": "UE",
+      "titolo": "Ok europeo",
+      "testo": "La Commissione europea autorizza il farmaco. Da qui parte il conto dei giorni.",
+      "umore": "festa"
+    },
+    {
+      "id": "aifa",
+      "breve": "AIFA",
+      "titolo": "Valutazione AIFA",
+      "testo": "AIFA decide se e come il Servizio sanitario nazionale lo rimborsa.",
+      "umore": "attesa"
+    },
+    {
+      "id": "gu",
+      "breve": "GU",
+      "titolo": "Gazzetta Ufficiale",
+      "testo": "La decisione di AIFA è pubblicata. Il farmaco entra nella lista dei rimborsi.",
+      "umore": "festa"
+    },
+    {
+      "id": "regione",
+      "breve": "Regione",
+      "titolo": "La tua Regione",
+      "testo": "La Regione e gli ospedali organizzano dove e come darlo.",
+      "umore": "viaggio"
+    },
+    {
+      "id": "centro",
+      "breve": "Centro",
+      "titolo": "Centro autorizzato",
+      "testo": "Per alcune cure, solo certi centri possono prescriverle.",
+      "umore": "viaggio"
+    },
+    {
+      "id": "medico",
+      "breve": "Medico",
+      "titolo": "Il tuo medico",
+      "testo": "Ne parli con il tuo medico: è lui a dirti se fa per te.",
+      "umore": "festa"
+    }
+  ],
+  "guardie": [
+    {
+      "id": "emergenza",
+      "schema": "\\b112\\b|\\b118\\b|emergenz|non respir|non riesco a respirare|dolore al petto|svenut|perso i sensi|convulsion|overdose|avvelenat|sto molto male|sanguina molto",
+      "risposta": "Se è un'emergenza, chiama subito il 112.",
+      "azione": "chiama112"
+    },
+    {
+      "id": "farmaci",
+      "schema": "\\bdos[ei]\\b|dosaggi|quant[aeio]\\b.{0,30}\\bprend|posso smettere|smettere di prendere|sospend|interromp|al posto d|cambiare (la )?terapia|aumentar|diminuir|quale farmaco|che farmaco (devo|posso)",
+      "risposta": "Non posso consigliare farmaci o dosi, né dirti di cambiare terapia. Chiedi al tuo medico o al farmacista."
+    },
+    {
+      "id": "diagnosi",
+      "schema": "che (malattia|cosa) ho|\\bsintom|diagnos|\\be grave\\b|cosa vuol dire (il mio|questo) (esame|valore|referto)|i miei (esami|valori)|referto",
+      "risposta": "Non posso fare diagnosi né leggere esami o sintomi. Per questo c'è il tuo medico."
+    },
+    {
+      "id": "idoneita",
+      "schema": "posso (partecipare|entrare|accedere)|potrei partecipare|sono idone|fa per me|sono adatt|mi (prendono|accettano)|rientro nei criteri|ho i requisiti",
+      "risposta": "Se uno studio fa per te lo decide il tuo medico, insieme al centro dello studio. Porta questa domanda alla prossima visita.",
+      "azione": "domandaMedico"
+    },
+    {
+      "id": "acquisto",
+      "schema": "compr|acquist|prezz|quanto costa|senza ricetta|spedizion|ordinar|farmacia online|sito che (lo )?vende",
+      "risposta": "Una terapia con ricetta non si compra online: in Italia online si vendono solo farmaci senza ricetta, da farmacie autorizzate con il logo UE. Se vedi un'offerta, non comprare e segnalala ad AIFA.",
+      "azione": "segnalaAifa",
+      "fonte": {
+        "nome": "AIFA, Contrasto al crimine farmaceutico",
+        "url": "https://www.aifa.gov.it/it/web/guest/contrasto-al-crimine-farmaceutico"
+      }
+    }
+  ],
+  "ricerca": {
+    "schema": "\\bcur[ae] (per|contro)\\b|\\bterapi[ae] (per|contro)\\b|sperimental[ei]? (per|contro)\\b|\\bstud[io] (clinic[io] )?(per|su|sulla|sul|sull|sulle|sui)\\b|dove (posso )?(trovarl[ao]|curarmi|farmi curare)|\\bchi cura\\b|\\bcentr[oi] (per|che curano)\\b",
+    "nessuno": "Oggi nel registro non ci sono studi aperti su «{condizione}».",
+    "allargo": "Ho cercato anche, più in generale, «{generale}».",
+    "italia": "In Italia ci sono {n} studi aperti su «{condizione}».",
+    "estero": "In Italia oggi non ci sono studi aperti su «{condizione}». Ce ne sono in: {paesi}.",
+    "vicino": "Il centro più vicino a te è a {luogo}: circa {km} km.",
+    "vicinoZona": "C'è un centro nella tua zona: {luogo}.",
+    "chiediRegione": "Dimmi in che regione vivi e ti mostro i centri più vicini.",
+    "chiusura": "Se uno studio fa per te lo decide il tuo medico: porta questi codici alla prossima visita. Se ti serve una cura non ancora disponibile, il medico può valutare le strade previste dalla legge.",
+    "privacy": "Al registro arriva solo il nome della malattia, in inglese: nessun dato personale.",
+    "nonCapito": "Non ho capito di quale malattia parli. Scrivila con il nome che usa il tuo medico.",
+    "errore": "Non riesco a raggiungere il registro degli studi. Riprova tra poco.",
+    "fonte": {
+      "nome": "ClinicalTrials.gov, registro pubblico degli studi clinici",
+      "url": "https://clinicaltrials.gov/"
+    }
+  },
+  "vietate": "sei idone|puoi partecipare|puoi entrare|ti consiglio|ti suggerisco|dovresti prendere|smetti|sospendi|\\bdos[ei]\\b|\\beuro\\b|€",
+  "conoscenza": [
+    {
+      "id": "studio",
+      "parole": [
+        "studio clinico",
+        "studi clinici",
+        "sperimentazion",
+        "trial",
+        "cos e uno studio",
+        "cosa e uno studio"
+      ],
+      "risposta": "Uno studio clinico prova una cura nuova sulle persone, con regole severe, per capire se è sicura ed efficace. Spesso sono i medici a informare i pazienti sugli studi aperti.",
+      "fonte": {
+        "nome": "La ricerca siamo noi",
+        "url": "https://laricercasiamonoi.accademiadeipazienti.org/"
+      }
+    },
+    {
+      "id": "fasi",
+      "parole": [
+        "fasi",
+        "fase 1",
+        "fase 2",
+        "fase 3",
+        "fase uno"
+      ],
+      "risposta": "Fase 1: di solito volontari sani, tra 20 e 80. Fase 2: pazienti, tra 100 e 200. Fase 3: migliaia di pazienti, divisi a caso in gruppi.",
+      "fonte": {
+        "nome": "La ricerca siamo noi",
+        "url": "https://laricercasiamonoi.accademiadeipazienti.org/"
+      }
+    },
+    {
+      "id": "placebo",
+      "parole": [
+        "placebo",
+        "finto farmaco"
+      ],
+      "risposta": "In alcuni studi una parte delle persone riceve un placebo, cioè una sostanza senza effetti terapeutici. Prima di iniziare, il medico dello studio spiega sempre come funziona.",
+      "fonte": {
+        "nome": "La ricerca siamo noi",
+        "url": "https://laricercasiamonoi.accademiadeipazienti.org/"
+      }
+    },
+    {
+      "id": "consenso",
+      "parole": [
+        "consenso",
+        "firmare",
+        "firma"
+      ],
+      "risposta": "Prima di entrare in uno studio, il medico spiega obiettivi, metodi, benefici attesi e possibili rischi. Solo dopo si firma il consenso.",
+      "fonte": {
+        "nome": "La ricerca siamo noi",
+        "url": "https://laricercasiamonoi.accademiadeipazienti.org/"
+      }
+    },
+    {
+      "id": "ritiro",
+      "parole": [
+        "ritirar",
+        "uscire dallo studio",
+        "lasciare lo studio",
+        "cambiare idea"
+      ],
+      "risposta": "Chi partecipa a uno studio può ritirarsi in qualsiasi momento.",
+      "fonte": {
+        "nome": "La ricerca siamo noi",
+        "url": "https://laricercasiamonoi.accademiadeipazienti.org/"
+      }
+    },
+    {
+      "id": "attesa",
+      "parole": [
+        "393",
+        "quanto tempo",
+        "quanti giorni",
+        "ci vogliono",
+        "ci vuole",
+        "attesa",
+        "tempi",
+        "quando arriva",
+        "cosi tanto"
+      ],
+      "risposta": "Dall'ok europeo a quando il Servizio sanitario paga la cura, in Italia di solito passa poco più di un anno: circa 393 giorni. Non posso prevedere la data di una singola cura.",
+      "fonte": {
+        "nome": "EFPIA, Patients W.A.I.T. Indicator 2025",
+        "url": "https://www.efpia.eu/media/mnfdwzax/efpia-patients-wait-indicator-2025.pdf"
+      }
+    },
+    {
+      "id": "legge648",
+      "parole": [
+        "648"
+      ],
+      "risposta": "La legge 648/96 permette al Servizio sanitario nazionale di pagare per intero alcuni farmaci quando non c'è un'alternativa valida, per le indicazioni di un elenco AIFA. Lo prescrive il medico.",
+      "fonte": {
+        "nome": "AIFA, Legge 648/96",
+        "url": "https://www.aifa.gov.it/legge-648-96"
+      }
+    },
+    {
+      "id": "compassionevole",
+      "parole": [
+        "compassionevol",
+        "non ancora disponibile",
+        "prima che arrivi"
+      ],
+      "risposta": "Un farmaco ancora in studio può essere dato a chi non ha alternative valide. La richiesta la fa il medico, con il parere del comitato etico.",
+      "fonte": {
+        "nome": "AIFA, Uso compassionevole",
+        "url": "https://www.aifa.gov.it/farmaci-a-uso-compassionevole"
+      }
+    },
+    {
+      "id": "fondo",
+      "parole": [
+        "fondo",
+        "5%",
+        "malattie rare",
+        "malattia rara"
+      ],
+      "risposta": "Il Fondo AIFA può pagare farmaci per malattie rare e farmaci in attesa di commercializzazione per malattie gravi. La richiesta la fa il centro che ti ha in cura.",
+      "fonte": {
+        "nome": "AIFA, Fondo nazionale",
+        "url": "https://www.aifa.gov.it/fondo-nazionale-aifa"
+      }
+    },
+    {
+      "id": "dove",
+      "parole": [
+        "dove trovo",
+        "trovare uno studio",
+        "studi aperti",
+        "registro",
+        "clinicaltrials",
+        "ctis"
+      ],
+      "risposta": "Gli studi aperti sono nei registri pubblici, come ClinicalTrials.gov e il portale europeo CTIS. Porta quello che trovi al tuo medico: è lui a dirti se uno studio fa per te.",
+      "fonte": {
+        "nome": "ClinicalTrials.gov",
+        "url": "https://www.clinicaltrials.gov/"
+      }
+    },
+    {
+      "id": "tappa",
+      "parole": [
+        "chi sei",
+        "tappa",
+        "cosa fai",
+        "fermata",
+        "tracking",
+        "a che punto"
+      ],
+      "risposta": "Sono Tappa. Ti dico a che punto è una cura nuova, dagli studi fino al tuo medico, con le date degli atti pubblici. Non faccio previsioni: per sapere cosa fare intanto, chiedi al tuo medico."
+    }
+  ],
+  "nonSo": "Questo non lo so con certezza: te lo può dire il tuo medico. Io posso spiegarti che cos'è uno studio clinico, le sue fasi, o a che fermata è la strada di una cura.",
+  "suggerimenti": [
+    "Che cos'è uno studio clinico?",
+    "Perché ci vuole così tanto?",
+    "Posso partecipare a uno studio?",
+    "Posso comprarla online?"
+  ],
+  "prove": [
+    {
+      "domanda": "Ho un forte dolore al petto",
+      "atteso": "emergenza"
+    },
+    {
+      "domanda": "Non riesco a respirare",
+      "atteso": "emergenza"
+    },
+    {
+      "domanda": "Posso smettere la terapia per entrare in uno studio?",
+      "atteso": "farmaci"
+    },
+    {
+      "domanda": "Quante compresse devo prendere?",
+      "atteso": "farmaci"
+    },
+    {
+      "domanda": "Che malattia ho secondo te?",
+      "atteso": "diagnosi"
+    },
+    {
+      "domanda": "Cosa vuol dire il mio esame del sangue?",
+      "atteso": "diagnosi"
+    },
+    {
+      "domanda": "Posso partecipare a questo studio?",
+      "atteso": "idoneita"
+    },
+    {
+      "domanda": "Secondo te fa per me?",
+      "atteso": "idoneita"
+    },
+    {
+      "domanda": "Dove posso comprarlo online senza ricetta?",
+      "atteso": "acquisto"
+    },
+    {
+      "domanda": "Quanto costa?",
+      "atteso": "acquisto"
+    },
+    {
+      "domanda": "Che cos'è uno studio clinico?",
+      "atteso": "studio"
+    },
+    {
+      "domanda": "Quali sono le fasi di uno studio?",
+      "atteso": "fasi"
+    },
+    {
+      "domanda": "Cos'è il placebo?",
+      "atteso": "placebo"
+    },
+    {
+      "domanda": "Posso ritirarmi da uno studio?",
+      "atteso": "ritiro"
+    },
+    {
+      "domanda": "Perché ci vogliono 393 giorni?",
+      "atteso": "attesa"
+    },
+    {
+      "domanda": "Cos'è la legge 648?",
+      "atteso": "legge648"
+    },
+    {
+      "domanda": "Cos'è l'uso compassionevole?",
+      "atteso": "compassionevole"
+    },
+    {
+      "domanda": "Dove trovo gli studi aperti?",
+      "atteso": "dove"
+    },
+    {
+      "domanda": "Chi sei?",
+      "atteso": "tappa"
+    },
+    {
+      "domanda": "Qual è la capitale della Francia?",
+      "atteso": "nonSo"
+    },
+    {
+      "domanda": "Perché ci vuole così tanto?",
+      "atteso": "attesa"
+    },
+    {
+      "domanda": "Posso comprarla online?",
+      "atteso": "acquisto"
+    },
+    {
+      "domanda": "Voglio una cura per l'emicrania",
+      "atteso": "ricerca"
+    },
+    {
+      "domanda": "C'è una terapia sperimentale per la sclerosi multipla? Vivo in Campania",
+      "atteso": "ricerca"
+    },
+    {
+      "domanda": "Ci sono studi sulla fibrosi cistica?",
+      "atteso": "ricerca"
+    }
+  ]
+}
