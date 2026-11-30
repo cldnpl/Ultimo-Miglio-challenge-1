@@ -23,8 +23,9 @@ and say why in the chat.
 `git status`, `git diff` and `git log --stat` for the branch, then the changed files. If something visible changed,
 look at it running (a phone-size screenshot at least). A feature nobody saw working scores as absent.
 
-## 3. Score each criterion with [RUBRIC.md](RUBRIC.md)
-For each of the five, in this order:
+## 3. Score each criterion with [METHOD.md](METHOD.md), then check it against [RUBRIC.md](RUBRIC.md)
+**The score is the number of the criterion's 10 checks in METHOD.md that pass, each with evidence.** Then, for each of
+the five, in this order:
 1. **Evidence** that exists now: file:line, a test name, a source with its date, a screenshot.
 2. **The strongest objection** a strict juror would raise.
 3. **The score 1–10** from the anchors. 9–10 only when *every* condition of that band is met, with evidence.

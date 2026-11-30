@@ -10,6 +10,9 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import it.prossimafermata.proto.ui.App
 import it.prossimafermata.proto.ui.TemaProssimaFermata
 
@@ -25,7 +28,15 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         LiveUpdate.preparaCanale(this)
         if (savedInstanceState == null) eseguiExtra(intent)
-        setContent { TemaProssimaFermata { App(vm) } }
+        setContent {
+            // The app follows the system font scale (up to 2.0 and beyond). «Testo grande» (off for now) may only
+            // raise the minimum to 1.3, never fix or lower the size the person chose in the system settings.
+            val densita = LocalDensity.current
+            val scala = if (vm.testoGrande) maxOf(densita.fontScale, 1.3f) else densita.fontScale
+            CompositionLocalProvider(LocalDensity provides Density(densita.density, scala)) {
+                TemaProssimaFermata { App(vm) }
+            }
+        }
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -39,6 +50,11 @@ class MainActivity : ComponentActivity() {
      */
     private fun eseguiExtra(intent: Intent) {
         val e = intent.extras ?: return
+        if (e.getBoolean("a11yDump")) registraAccessibilita(e.getInt("a11yDopo", 3))
+        val demo = e.getString("onboardingDemo")
+        val onboarding = vm.contenuti.onboarding
+        if (demo != null && onboarding != null) vm.rifaiOnboarding(Onboarding.demo(demo, onboarding))
+        else if (e.getBoolean("rifaiOnboarding")) vm.rifaiOnboarding()
         if (e.getBoolean("ricomincia")) vm.ricomincia()
         if (e.containsKey("passo")) vm.vaiAlPasso(e.getInt("passo"))
         if (e.getBoolean("avvia")) vm.avvisami(true)
@@ -62,5 +78,40 @@ class MainActivity : ComponentActivity() {
             vm.schermata = Schermata.CHAT
             vm.chiedi(it)
         }
+    }
+
+    /**
+     * Debug builds only: after [secondi], logs every accessibility node of the screen (text, description, state,
+     * heading, click label) under the tag «A11y», the evidence uiautomator cannot show (it has no heading or state).
+     * Compose updates these nodes only while an accessibility client is connected: run `adb shell uiautomator events`
+     * at the same time.
+     */
+    private var e2 = true
+
+    private fun registraAccessibilita(secondi: Int) {
+        if (applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE == 0) return
+        Handler(Looper.getMainLooper()).postDelayed({
+            val provider = window.decorView.findViewById<android.view.ViewGroup>(android.R.id.content)
+                .let { trovaProvider(it) } ?: return@postDelayed
+            // Asking for the host first refreshes Compose's node cache, as uiautomator does.
+            provider.createAccessibilityNodeInfo(android.view.accessibility.AccessibilityNodeProvider.HOST_VIEW_ID)
+            for (id in 0..5_000) {
+                val n = provider.createAccessibilityNodeInfo(id) ?: continue
+                val testo = n.text?.toString().orEmpty()
+                val descrizione = n.contentDescription?.toString().orEmpty()
+                val stato = n.stateDescription?.toString().orEmpty()
+                val azioni = n.actionList.filter { it.label != null }.joinToString { "${it.id}:${it.label}" }
+                if (e2 && id < 120) android.util.Log.i("A11y", "raw id=$id class=${n.className} children=${n.childCount} desc=«$descrizione» text=«$testo»")
+                if (testo.isEmpty() && descrizione.isEmpty() && stato.isEmpty() && !n.isHeading && azioni.isEmpty()) continue
+                android.util.Log.i("A11y", "id=$id heading=${n.isHeading} text=«$testo» desc=«$descrizione» state=«$stato» " +
+                    "clickable=${n.isClickable} hint=«${n.hintText ?: ""}» labels=[$azioni]")
+            }
+        }, secondi * 1000L)
+    }
+
+    private fun trovaProvider(v: android.view.View): android.view.accessibility.AccessibilityNodeProvider? {
+        v.accessibilityNodeProvider?.let { return it }
+        if (v is android.view.ViewGroup) for (i in 0 until v.childCount) trovaProvider(v.getChildAt(i))?.let { return it }
+        return null
     }
 }

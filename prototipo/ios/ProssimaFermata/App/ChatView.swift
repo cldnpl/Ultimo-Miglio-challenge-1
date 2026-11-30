@@ -3,6 +3,7 @@ import SwiftUI
 /// «Chiedi a Tappa»: big ready-made questions first, short answers with their source, the doctor and 112 always visible.
 struct ChatView: View {
     @EnvironmentObject private var chatbot: Chatbot
+    @EnvironmentObject private var profili: ProfiloStore
     @State private var testo = ""
 
     var body: some View {
@@ -69,6 +70,15 @@ struct ChatView: View {
                 MascotteView(umore: .festa).frame(width: 64, height: 64)
                 Text("Ciao, sono Tappa! Cosa vuoi sapere?").font(.title3.bold())
             }
+            if let malattia = profili.profilo.malattia {
+                Button {
+                    chatbot.chiedi("C'è una cura per \(malattia)?" + (profili.profilo.regione.map { " Vivo in \($0)." } ?? ""))
+                } label: {
+                    Label("Cerca studi su \(malattia)", systemImage: "magnifyingglass").font(.title3.bold()).frame(maxWidth: .infinity).padding(.vertical, 6)
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(.tappaCorpo)
+            }
             ForEach(chatbot.contenuti.suggerimenti, id: \.self) { s in
                 Button { chatbot.chiedi(s) } label: {
                     HStack {
@@ -122,7 +132,7 @@ private struct Bolla: View {
                                     Image(systemName: "mappin.circle.fill").font(.title2)
                                     VStack(alignment: .leading, spacing: 1) {
                                         Text("\(sito.citta), \(sito.paese)").font(.subheadline.bold())
-                                        Text(sito.km.map { "circa \($0) km · \(sito.nct)" } ?? sito.nct).font(.caption)
+                                        Text(sito.km.map { ($0 < 10 ? "nella tua zona" : "circa \($0) km") + " · \(sito.nct)" } ?? sito.nct).font(.caption)
                                     }
                                     Spacer()
                                 }
@@ -145,6 +155,9 @@ private struct Bolla: View {
                     }
                     if let fonte = messaggio.fonte, let url = URL(string: fonte.url), messaggio.azione != "segnalaAifa" {
                         Link("Fonte: \(fonte.nome)", destination: url).font(.caption)
+                    }
+                    ForEach(messaggio.altreFonti, id: \.url) { altra in
+                        if let url = URL(string: altra.url) { Link("Fonte: \(altra.nome)", destination: url).font(.caption) }
                     }
                     if let nota = messaggio.nota {
                         Text(nota).font(.caption2).foregroundStyle(.secondary)

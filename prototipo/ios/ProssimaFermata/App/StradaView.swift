@@ -3,6 +3,7 @@ import SwiftUI
 /// «La tua cura»: one question, «A che punto è la cura?», one plain answer, one main button. Details stay folded.
 struct StradaView: View {
     @EnvironmentObject private var live: ControlloLive
+    @EnvironmentObject private var profili: ProfiloStore
     @State private var mostraIntanto = false
     private let c = Contenuti.shared
 
@@ -11,6 +12,8 @@ struct StradaView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
+                    PerTeCard()
+                    Text("Come si segue una cura nuova").font(.title2.bold()).padding(.top, 4)
                     Text("\(c.esempio.principioAttivo) · \(c.esempio.etichetta)")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
@@ -80,6 +83,8 @@ struct StradaView: View {
                         Button("Demo: passo successivo") { Task { await live.prossimoPasso() } }
                             .disabled(live.ultimoPasso)
                         Button("Demo: ricomincia") { Task { await live.ricomincia() } }
+                        Divider()
+                        Button("Rifai le domande iniziali") { profili.rifai() }
                     } label: {
                         Image(systemName: "ellipsis.circle")
                     }

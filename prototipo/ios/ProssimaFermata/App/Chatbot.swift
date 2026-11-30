@@ -34,6 +34,7 @@ struct Messaggio: Identifiable, Equatable {
     var azione: String? = nil
     var daModello = false
     var siti: [SitoStudio] = []
+    var altreFonti: [Fonte] = []
     var nota: String? = nil
 
     static func == (a: Messaggio, b: Messaggio) -> Bool { a.id == b.id }
@@ -58,7 +59,7 @@ final class Chatbot: ObservableObject {
         messaggi.append(Messaggio(daUtente: true, testo: domanda))
         let esito = Instradatore.instrada(domanda, in: contenuti)
         if let g = esito.guardia {
-            messaggi.append(Messaggio(daUtente: false, testo: g.risposta, fonte: g.fonte, azione: g.azione))
+            messaggi.append(Messaggio(daUtente: false, testo: g.risposta, fonte: g.fonte, azione: g.azione, altreFonti: g.altreFonti ?? []))
             return
         }
         if esito.categoria == "ricerca" {
@@ -75,7 +76,7 @@ final class Chatbot: ObservableObject {
             return
         }
         guard modelloDisponibile else {
-            messaggi.append(Messaggio(daUtente: false, testo: voce.risposta, fonte: voce.fonte))
+            messaggi.append(Messaggio(daUtente: false, testo: voce.risposta, fonte: voce.fonte, altreFonti: voce.altreFonti ?? []))
             return
         }
         staPensando = true
@@ -83,9 +84,9 @@ final class Chatbot: ObservableObject {
             let riformulata = await ModelloSulTelefono.riformula(domanda: domanda, nota: voce.risposta)
             staPensando = false
             if let riformulata, Self.ammessa(riformulata, nota: voce.risposta, vietate: contenuti.vietate) {
-                messaggi.append(Messaggio(daUtente: false, testo: riformulata, fonte: voce.fonte, daModello: true))
+                messaggi.append(Messaggio(daUtente: false, testo: riformulata, fonte: voce.fonte, daModello: true, altreFonti: voce.altreFonti ?? []))
             } else {
-                messaggi.append(Messaggio(daUtente: false, testo: voce.risposta, fonte: voce.fonte))
+                messaggi.append(Messaggio(daUtente: false, testo: voce.risposta, fonte: voce.fonte, altreFonti: voce.altreFonti ?? []))
             }
         }
     }
@@ -93,8 +94,15 @@ final class Chatbot: ObservableObject {
     /// «Dove la trovo?»: the open studies in the public registry, the nearest centre to the person's region, the doctor.
     private func rispostaRicerca(_ domanda: String) async -> Messaggio {
         let r = contenuti.ricerca
-        guard let capita = await ModelloSulTelefono.capisci(domanda: domanda),
-              !capita.inglese.trimmingCharacters(in: .whitespaces).isEmpty else {
+        var capita = await ModelloSulTelefono.capisci(domanda: domanda)
+        if capita?.inglese.trimmingCharacters(in: .whitespaces).isEmpty ?? true, case let (nome, inglese)? = contenuti.dalDizionario(domanda) {
+            capita = MalattiaCapita(malattia: nome, inglese: inglese, ingleseGenerale: "", italianoGenerale: "")
+        }
+        // No model and not in the dictionary: search with the name as typed (gene names and acronyms work as they are).
+        if capita?.inglese.trimmingCharacters(in: .whitespaces).isEmpty ?? true, let scritto = Self.nomeScritto(domanda) {
+            capita = MalattiaCapita(malattia: scritto, inglese: scritto, ingleseGenerale: "", italianoGenerale: "")
+        }
+        guard let capita, !capita.inglese.trimmingCharacters(in: .whitespaces).isEmpty else {
             return Messaggio(daUtente: false, testo: r.nonCapito)
         }
         let regione = Regioni.trova(in: Testo.normalizza(domanda))
@@ -135,6 +143,16 @@ final class Chatbot: ObservableObject {
         } catch {
             return Messaggio(daUtente: false, testo: r.errore)
         }
+    }
+
+    /// «C'è una cura per CFTR? Vivo in Puglia» → «CFTR»: the words after «per», «su» or «contro», up to the
+    /// punctuation or «vivo/abito in».
+    static func nomeScritto(_ domanda: String) -> String? {
+        guard let r = domanda.range(of: #"(?i)\b(per|contro|sulla|sullo|sul|su)\s+(.+)$"#, options: .regularExpression) else { return nil }
+        var resto = String(domanda[r]).replacingOccurrences(of: #"(?i)^(per|contro|sulla|sullo|sul|su)\s+"#, with: "", options: .regularExpression)
+        if let fine = resto.range(of: #"(?i)[?.!,;]|\b(vivo|abito|sono)\b"#, options: .regularExpression) { resto = String(resto[..<fine.lowerBound]) }
+        let nome = OnboardingView.soloNome(resto).trimmingCharacters(in: .whitespaces)
+        return nome.count >= 2 ? nome : nil
     }
 
     /// The model's text is shown only if it is short, has no forbidden phrase (advice, eligibility, doses, prices)

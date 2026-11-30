@@ -6,6 +6,22 @@ in «Chiedi a Tappa». Everything Tappa says comes from [`../shared/contenuti.js
 the iOS app reads too. The therapy is an example with test data («esempiomab»), and the screen says so.
 
 ## What the screens show
+- **The onboarding** (first launch, full screen, before the tabs): a chat with Tappa from `onboarding` in the JSON.
+  Tappa's lines arrive one at a time after a «…» (0.7 s), with its mood (festa at the start and the end, attesa for
+  the questions, pensiero while confirming); four progress dots («Domanda n di 4» for screen readers) and «Salta» at
+  the top; the answers are big buttons at the bottom. Four questions: for whom; the illness (typed, or «Non lo so ancora»: the text goes through the guards
+  first, so an emergency gets the 112 and symptoms or medicines go back to the doctor; otherwise the on-device model or
+  the dictionary finds the name and Tappa asks to confirm it); the region (the 20 regions in two columns, or
+  «Preferisco non dirlo»); how far (without a region, `testoSenzaRegione` and only «In tutta Italia» / «Anche
+  all'estero», `risposteSenzaRegione`, saving the original index). The reading question is gone for now: `testoGrande` stays in the profile (false)
+  for a future settings screen, and the 1.3× font scaling is off. Then a summary card, the privacy line and «Inizia». The answers
+  stay in the app's SharedPreferences on this phone; ⋮ › «Rifai le domande iniziali» deletes them and starts again.
+- **«Per te»** at the top of the main tab: the illness and the region from the onboarding, «Se uno studio fa per te lo
+  decide il tuo medico», the open studies found live in the public registry (how many in Italy, how many within the
+  distance chosen, the nearest site and up to three links to the study pages), and a button that asks «C'è una cura
+  per … ? Vivo in …» in the chat. Without
+  an illness, `perTe.senzaMalattia` and a button that reopens the onboarding. The chat's first big question becomes
+  «Cerca studi su …».
 - **La tua cura** (main tab), top to bottom: the title and the small grey line «esempiomab · Esempio con dati di
   prova»; a card with the step's title in big type («In esame in Italia») and Tappa's sentence (`passi[].frase`) in a
   bubble that points at Tappa; Tappa standing on a four-station track (Studi, Europa, Italia, Disponibile), teal up to
@@ -25,9 +41,42 @@ the iOS app reads too. The therapy is an example with test data («esempiomab»)
 `Instradatore.kt`, the same algorithm as the iOS app and `../shared/test/contenuti.test.js`: normalise the question
 (lowercase, no accents, everything outside `a-z 0-9 % €` becomes a space, trimmed); the first guard whose pattern
 matches wins; then `ricerca` («C'è una cura per…?»); otherwise the knowledge entry with the most keywords in the
-question, ties to the first; otherwise `nonSo`. No model and no network in this version: the answers are the JSON's.
-The live search of the trial registry (`ricerca`) is iOS only; here Tappa answers offline with where open trials are
-listed (the knowledge entry `dove`), the registry as the source and the question as one for the doctor.
+question, ties to the first; otherwise `nonSo`. The guards always answer first, with their own text: the on-device
+model never sees those questions.
+
+## On-device AI and the live trial search (as on iOS)
+- **Gemini Nano** (`ModelloSulTelefono.kt`, ML Kit GenAI Prompt API, AICore). Its status is asked once at launch
+  (available, downloadable, downloading, unavailable) and the model is used only when it is available. `capisci` sends
+  `ai.capisci` + `ai.capisciFormato` and accepts only a valid JSON object with a plain English term; if that fails it
+  tries once more after 1.5 s, then falls back to `dizionario` (the longest Italian name found as a whole word).
+  `riformula` rephrases a knowledge note with `ai.riformula`; the text is shown only if it passes `Malattia.ammessa`
+  (at most 500 characters, nothing matching `vietate`, every number already in the note), with the caption
+  «Riformulato dall'AI del telefono…»; otherwise the note itself. The chat badge says «con l'AI del telefono» only when
+  the model is available.
+- **ClinicalTrials.gov** (`Registro.kt`, API v2, the same query, fields and ordering as `Registro.swift`: one site per
+  study, Italy first, then by distance from the region's capital). Only the illness's English term is sent: no region,
+  no profile, no question. The chat's `ricerca` answer (`Ricerche.rispostaChat`) and the «Per te» card
+  (`Ricerche.perTe`, with the distance chosen in the onboarding) use the `ricerca` and `perTe` texts.
+- **No English term?** When neither the model nor `dizionario` has one, the registry is searched with the name as the
+  person wrote it (gene names and acronyms such as CFTR work that way), `query.cond` then `query.term`; in the chat,
+  the words after the `ricerca` phrase. No studies shows `ricerca.nessuno`; `ricerca.errore` is only for a network or
+  HTTP failure. The written name is saved as `malattiaInglese` only if it returned studies.
+- **«Cure autorizzate»** (`Trattamenti.kt`, as iOS `Trattamenti.swift`), between the studies and «Dove ci si cura»:
+  `trattamenti.json` (EMA's authorised medicines joined with AIFA's open data on the ATC code, packaged at build time;
+  indication texts without medicine names) counts the medicines whose indications contain the profile's English term
+  as whole words, how many are on sale in Italy and how many are in class A or H; then `trattamenti.medico`, the
+  `limite` note and the two sources. Without an English term, `senzaTermine`; with none found, `nessuno`. Counts only:
+  no medicine is ever named.
+- **«Dove ci si cura in Italia»** (`Dove.kt`), on the «Per te» card whenever the profile has an illness: the first
+  `specialita` rule whose keyword is in the illness's name gives up to three official specialty codes; for each,
+  `reparti.json` (the Ministry of Health's open data, packaged at build time like `contenuti.json`, no hospital names)
+  gives how many hospitals have that ward in the person's region and the three towns with most, or the two nearest
+  regions that have it; then `dove.medico` and the source. «1 ospedali» becomes «1 ospedale».
+- **Onboarding:** after the guards, the illness goes to the model (with `ai.prefissoMalattia`) or the dictionary,
+  Tappa repeats only the name (`Malattia.soloNome`, the iOS prefix rule), and the English term is saved with the
+  profile. If it is missing, the «Per te» card asks the model or the dictionary later and saves it.
+- ML Kit ships Google's datatransport for its usage logs; the app's manifest removes its upload backend, so those logs
+  are dropped on the phone (logcat: «Transport backend 'cct' is not registered»).
 
 ## The Live Update (Android 16, API 36)
 `LiveUpdate.kt`: an ongoing notification in the framework's `Notification.ProgressStyle`, channel «Strada di una
@@ -73,8 +122,11 @@ export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home" A
 - `app/build.gradle.kts` copies `../shared/contenuti.json` into a generated assets folder at every build (task
   `copiaContenuti`, wired with `androidComponents`): there is no copy of the file in this folder.
 - The JVM tests read the same file: `ProveTest` runs every entry of `prove` through the Kotlin routing (one JUnit case
-  each, the same cases Node checks); `LogicaTest` covers normalisation, the guards' actions, the offline `ricerca`
-  answer, the forbidden phrases, the months and the current official stop.
+  each, the same cases Node checks); `RicercaTest` covers `soloNome`, the dictionary, the model's JSON (valid, broken,
+  empty), `ammessa`, the registry's JSON on a small fixture, distances and both searches with a fake registry;
+  `LogicaTest` covers normalisation, the guards' actions, the routing's offline `ricerca`
+  answer, the forbidden phrases, the months and the current official stop; `OnboardingTest` the illness answer through
+  the guards (symptoms, 112), saving and resetting the profile, the demo string and the home's search questions.
 
 Install and drive it from the terminal (the launch extras exist for demos and checks):
 
@@ -99,18 +151,28 @@ single quotes, as in the last line.
 | `--es schermata chat` | open the chat (`cura` for the main tab) |
 | `--es domanda '…'` | open the chat and ask (quoting as above) |
 | `--ez intanto true` / `--ez dettagli true` | open «Cosa posso fare intanto?» / the official stops |
+| `--ez rifaiOnboarding true` | delete the saved answers and start the onboarding again |
+| `--es onboardingDemo '…'` | start the onboarding and play the four answers, about 1.2 s per step, then «Inizia» |
+
+The demo string has four parts separated by `|` (a fifth is ignored), matched to the JSON's options, for example
+`adb shell "am start -n it.prossimafermata.proto/.MainActivity --es onboardingDemo 'Per me|sclerosi multipla|Campania|Fino a 300 km'"`.
 
 ## The challenge's rules, by design
-No INTERNET permission, no analytics, no account, no keys. Only the step and the «avvisami» switch are saved, on the
-phone; the chat is never stored. No brand or company names; the example is labelled as test data. No eligibility
+No analytics, no account, no keys. The INTERNET permission serves one request: the illness's English term to the
+public trial registry. Only the step, the «avvisami» switch and the onboarding's
+answers are saved, on the phone; the chat is never stored. No brand or company names; the example is labelled as test data. No eligibility
 judgement and no advice on medicines: those questions go to the guards, which send the person to the doctor, the
 pharmacist, AIFA or the 112. The doctor and the 112 are on every screen and in the notification.
 
 ## Files
 - `app/src/main/java/it/prossimafermata/proto/`: `MainActivity.kt` (launch extras), `ProtoViewModel.kt` (state),
-  `Contenuti.kt` (the JSON's model), `Instradatore.kt` (routing), `Viaggio.kt` (months, current stop), `LiveUpdate.kt`.
-- `…/ui/`: `App.kt` (tabs, footer, links), `LaTuaCura.kt` (main screen, sheet, details), `Chat.kt`, `Mascotte.kt` (Tappa
+  `Contenuti.kt` (the JSON's model), `Instradatore.kt` (routing), `Viaggio.kt` (months, current stop), `LiveUpdate.kt`,
+  `Profilo.kt` (the onboarding's profile, its storage, the illness check, the demo string), `Malattia.kt` (the model's
+  JSON, the dictionary, `soloNome`, `ammessa`), `ModelloSulTelefono.kt` (Gemini Nano), `Registro.kt` (the registry
+  client and the regions), `Ricerche.kt` (the chat and «Per te» searches), `Dove.kt` (wards per region), `Trattamenti.kt` (authorised medicines, counts).
+- `…/ui/`: `App.kt` (tabs, footer, links), `OnboardingScreen.kt`, `LaTuaCura.kt` (main screen, sheet, details), `Chat.kt`, `Mascotte.kt` (Tappa
   drawn in Compose, with the four moods), `Tema.kt`.
 - `app/src/main/res/drawable/`: `tappa.xml` (the mascot for the notification and the launcher icon), `ic_notifica.xml`
   (small icon), the tab icons.
-- `app/src/test/java/it/prossimafermata/proto/`: `ProveTest.kt`, `LogicaTest.kt`.
+- `app/src/test/java/it/prossimafermata/proto/`: `ProveTest.kt`, `LogicaTest.kt`, `OnboardingTest.kt`,
+  `RicercaTest.kt`, `DoveTest.kt`, `TrattamentiTest.kt`, `CoordinateTest.kt`; `app/src/test/resources/registro.json` (the registry fixture).

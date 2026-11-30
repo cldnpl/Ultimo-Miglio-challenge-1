@@ -4,6 +4,7 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -17,6 +18,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Call
+import androidx.compose.material.icons.filled.Place
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -29,28 +31,38 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextDecoration
-import androidx.compose.ui.text.withLink
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.text.withStyle
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import it.prossimafermata.proto.Fonte
 import it.prossimafermata.proto.ProtoViewModel
 import it.prossimafermata.proto.R
 import it.prossimafermata.proto.Schermata
+import it.prossimafermata.proto.SitoStudio
 
-/** Two tabs, and under both the same footer: Tappa is not a doctor, and the 112. */
+/** The onboarding on first launch; then two tabs, and under both the same footer: Tappa is not a doctor, and the 112. */
 @Composable
 fun App(vm: ProtoViewModel) {
+    val onboarding = vm.contenuti.onboarding
+    if (vm.mostraOnboarding && onboarding != null) {
+        key(vm.onboardingVolta) { OnboardingSchermata(vm, onboarding) }
+        return
+    }
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         bottomBar = {
@@ -116,20 +128,55 @@ private fun Avvertenza(testo: String) {
     }
 }
 
-/** «Fonte: …» in small text, the name opens the official page in the browser. */
+/**
+ * «Fonte: …» in small text; the whole line (at least 48 dp tall) opens the official page in the browser, so the target
+ * is not only the few letters of the link.
+ */
 @Composable
 fun FonteLink(fonte: Fonte, modifier: Modifier = Modifier) {
+    val ctx = LocalContext.current
     val etichetta = stringResource(R.string.fonte)
     val testo = buildAnnotatedString {
         append("$etichetta ")
-        withLink(
-            LinkAnnotation.Url(
-                fonte.url,
-                TextLinkStyles(SpanStyle(color = Colori.TealScuro, textDecoration = TextDecoration.Underline)),
-            ),
-        ) { append(fonte.nome) }
+        withStyle(SpanStyle(color = Colori.TealScuro, textDecoration = TextDecoration.Underline)) { append(fonte.nome) }
     }
-    Text(testo, modifier, style = MaterialTheme.typography.bodySmall, color = Colori.TestoTenue)
+    Box(
+        modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .clickable(role = Role.Button) { apriLink(ctx, fonte.url) },
+        contentAlignment = Alignment.CenterStart,
+    ) {
+        Text(testo, style = MaterialTheme.typography.bodySmall, color = Colori.TestoTenue)
+    }
+}
+
+/** One open study's site: city, country, distance and code; it opens the study's public page in the registry. */
+@Composable
+fun SitoLink(sito: SitoStudio) {
+    val ctx = LocalContext.current
+    val distanza = sito.km?.let { if (it < 10) stringResource(R.string.sito_zona) else stringResource(R.string.sito_km, it) }
+    Surface(
+        onClick = { apriLink(ctx, "https://clinicaltrials.gov/study/${sito.nct}") },
+        shape = RoundedCornerShape(14.dp),
+        color = Color.White,
+        border = BorderStroke(1.dp, Colori.Bordo),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Row(Modifier.padding(horizontal = 12.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Filled.Place, contentDescription = null, tint = Colori.Teal, modifier = Modifier.size(26.dp))
+            Spacer(Modifier.width(10.dp))
+            Column {
+                Text("${sito.citta}, ${sito.paese}", style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
+                Text(
+                    listOfNotNull(distanza, sito.nct).joinToString(" · "),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Colori.TealScuro,
+                    textDecoration = TextDecoration.Underline,
+                )
+            }
+        }
+    }
 }
 
 /** The dialer with 112 already typed: the person still decides to call. */

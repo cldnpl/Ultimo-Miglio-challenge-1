@@ -8,12 +8,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
-/** The mascot's palette (prototipo/README.md) and the few colours around it. Text colours keep 7:1 on white. */
+/** The mascot's palette (prototipo/README.md) and the colours around it. Every text colour passes AA (4.5:1) on its background. */
 object Colori {
     val Teal = Color(0xFF0E7C66)
     val TealChiaro = Color(0xFF14A085)
     val TealTenue = Color(0xFFDDF1EA)
-    val TealScuro = Color(0xFF07503F)
+    /** Text and outlines: 6.5:1 on white, 5.5:1 on [TealTenue] (the same green as iOS). */
+    val TealScuro = Color(0xFF0B6A57)
     val Inchiostro = Color(0xFF1F2937)
     val Ardesia = Color(0xFF374151)
     val Guance = Color(0xFFF7A1A1)
@@ -21,7 +22,8 @@ object Colori {
     val Bordo = Color(0xFFD3DCE0)
     val Spento = Color(0xFFC3CCD3)
     val TestoTenue = Color(0xFF4B5563)
-    val Rosso = Color(0xFFB42318)
+    /** The emergency button: white on it 6.5:1. */
+    val Rosso = Color(0xFFB81C1C)
     val RossoTenue = Color(0xFFFDECEA)
     val Avviso = Color(0xFFEEF3F1)
 }

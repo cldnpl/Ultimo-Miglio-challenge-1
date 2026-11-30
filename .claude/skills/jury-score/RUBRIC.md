@@ -19,6 +19,9 @@ challenge page says the promoter supports the initiative as a partner and takes 
 
 ---
 
+**How to arrive at the number:** [`METHOD.md`](METHOD.md), 10 yes/no checks per criterion with the evidence each needs;
+the score is the number passed. The anchors below are the sanity check.
+
 ## How to score (5 steps, about 10 minutes)
 
 1. **Rules gate.** Check the challenge's 10 rules (table below): by hand until the gate script exists, then with it.

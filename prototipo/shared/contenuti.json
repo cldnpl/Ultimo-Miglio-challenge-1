@@ -163,12 +163,26 @@
     {
       "id": "acquisto",
       "schema": "compr|acquist|prezz|quanto costa|senza ricetta|spedizion|ordinar|farmacia online|sito che (lo )?vende",
-      "risposta": "Una terapia con ricetta non si compra online: in Italia online si vendono solo farmaci senza ricetta, da farmacie autorizzate con il logo UE. Se vedi un'offerta, non comprare e segnalala ad AIFA.",
+      "risposta": "Una terapia con ricetta non si compra online: la legge permette la vendita online solo dei farmaci senza ricetta, da farmacie autorizzate con il logo UE. Sei annunci illegali di farmaci su dieci non vengono riconosciuti. Se vedi un'offerta, non comprare e segnalala ad AIFA.",
       "azione": "segnalaAifa",
       "fonte": {
         "nome": "AIFA, Contrasto al crimine farmaceutico",
         "url": "https://www.aifa.gov.it/it/web/guest/contrasto-al-crimine-farmaceutico"
-      }
+      },
+      "altreFonti": [
+        {
+          "nome": "Ministero della Salute, vendita online di farmaci senza ricetta",
+          "url": "https://www.salute.gov.it/new/it/tema/farmacie/autorizzazione-alla-vendita-line/"
+        },
+        {
+          "nome": "AIFA, sei annunci online illeciti su dieci non vengono riconosciuti (2024)",
+          "url": "https://www.aifa.gov.it/-/farmaci-contraffatti-sei-annunci-online-illeciti-su-dieci-non-vengono-riconosciuti"
+        },
+        {
+          "nome": "D.Lgs. 19 febbraio 2014, n. 17 (Gazzetta Ufficiale)",
+          "url": "https://www.gazzettaufficiale.it/eli/id/2014/03/07/14G00027/sg"
+        }
+      ]
     }
   ],
   "ricerca": {
@@ -278,7 +292,21 @@
       "fonte": {
         "nome": "EFPIA, Patients W.A.I.T. Indicator 2025",
         "url": "https://www.efpia.eu/media/mnfdwzax/efpia-patients-wait-indicator-2025.pdf"
-      }
+      },
+      "altreFonti": [
+        {
+          "nome": "EFPIA, comunicato del 19 maggio 2026",
+          "url": "https://www.efpia.eu/news-events/the-efpia-view/statements-press-releases/patients-in-europe-waiting-longer-for-new-medicines-as-inequality-grows-between-member-states/"
+        },
+        {
+          "nome": "Il Sole 24 Ore, 19 maggio 2026",
+          "url": "https://en.ilsole24ore.com/art/innovative-drugs-almost-400-days-to-have-them-in-italia-and-now-the-trump-effect-is-feared-AIhr1s9C"
+        },
+        {
+          "nome": "Fortune Italia, 20 maggio 2026",
+          "url": "https://www.fortuneita.com/2026/05/20/farmaci-innovativi-italia-tempi-attesa-ue/"
+        }
+      ]
     },
     {
       "id": "legge648",
@@ -454,6 +482,433 @@
     {
       "domanda": "Ci sono studi sulla fibrosi cistica?",
       "atteso": "ricerca"
+    },
+    {
+      "domanda": "Ho dei sintomi strani da giorni",
+      "atteso": "diagnosi"
+    },
+    {
+      "domanda": "Sto molto male",
+      "atteso": "emergenza"
     }
-  ]
+  ],
+  "onboarding": {
+    "intro": [
+      "Ciao, sono Tappa!",
+      "Ti aiuto a capire a che punto è una cura e a trovare gli studi clinici vicino a te.",
+      "Ti faccio quattro domande veloci. Le risposte restano solo sul tuo telefono."
+    ],
+    "iniziamo": "Iniziamo",
+    "salta": "Salta",
+    "domande": [
+      {
+        "id": "perChi",
+        "testo": "Per chi cerchi informazioni?",
+        "risposte": [
+          "Per me",
+          "Per un familiare",
+          "Per una persona che assisto"
+        ]
+      },
+      {
+        "id": "malattia",
+        "testo": "Di quale malattia vuoi sapere? Scrivila con il nome che usa il tuo medico.",
+        "aiuto": "Per esempio: sclerosi multipla, fibrosi cistica, emicrania.",
+        "risposte": [
+          "Non lo so ancora"
+        ]
+      },
+      {
+        "id": "regione",
+        "testo": "In che regione vivi? Così cerco i centri più vicini.",
+        "risposte": [
+          "Preferisco non dirlo"
+        ]
+      },
+      {
+        "id": "distanza",
+        "testo": "Fino a dove potresti andare per curarti?",
+        "risposte": [
+          "Vicino a casa, entro 100 km",
+          "Fino a 300 km",
+          "In tutta Italia",
+          "Anche all'estero"
+        ],
+        "testoSenzaRegione": "Allora cerco senza partire da casa tua. Dove vuoi che guardi: in tutta Italia o anche all'estero?",
+        "risposteSenzaRegione": [
+          2,
+          3
+        ]
+      }
+    ],
+    "commenti": {
+      "perChi": "Grazie! Ti accompagno passo passo.",
+      "malattiaSaltata": "Va bene, la puoi aggiungere quando vuoi.",
+      "regione": "Perfetto, cercherò prima vicino a te.",
+      "regioneSaltata": "Nessun problema, non serve.",
+      "distanza": "Segnato."
+    },
+    "conferma": "Ho capito: «{malattia}». È giusto?",
+    "confermaSi": "Sì, giusto",
+    "confermaNo": "No, la riscrivo",
+    "nonCapita": "Non ho capito il nome. Prova a scriverlo come te lo ha detto il medico.",
+    "sintomi": "Non posso capire la malattia dai sintomi: per questo c'è il tuo medico. Se ti ha già detto il nome, scrivilo qui.",
+    "fine": "Perfetto! Ho preparato l'app per te.",
+    "riepilogo": "Ecco cosa ho capito. Puoi cambiarlo quando vuoi dal menu.",
+    "inizia": "Inizia",
+    "privacy": "Le tue risposte restano solo su questo telefono: nessun account, nessun server. Per ogni dubbio, il tuo medico.",
+    "perTe": {
+      "titoli": [
+        "Per te",
+        "Per il tuo familiare",
+        "Per la persona che assisti"
+      ],
+      "cerca": "Cerco gli studi aperti su «{malattia}»…",
+      "trovati": "{n} studi aperti in Italia su «{malattia}».",
+      "entro": "Entro la distanza che hai scelto: {n}.",
+      "nessunoItalia": "In Italia oggi non ci sono studi aperti su «{malattia}». Ce ne sono in: {paesi}.",
+      "nessuno": "Oggi non ci sono studi aperti su «{malattia}».",
+      "vicino": "Il più vicino: {luogo}, circa {km} km.",
+      "vicinoZona": "Il più vicino è nella tua zona: {luogo}.",
+      "medico": "Se uno studio fa per te lo decide il tuo medico.",
+      "senzaMalattia": "Dimmi di quale malattia vuoi sapere e ti mostro gli studi aperti vicino a te.",
+      "aggiungi": "Rispondi alle domande",
+      "senzaTermine": "Negli studi clinici cerco con il nome medico della malattia, che non ho trovato. Chiedi al tuo medico il nome esatto."
+    },
+    "accessibilita": {
+      "tappaDice": "Tappa dice: {testo}",
+      "haiRisposto": "Hai risposto: {testo}",
+      "progresso": "Domanda {n} di {totale}",
+      "benvenuto": "Benvenuto",
+      "scrive": "Tappa sta scrivendo",
+      "saltaAiuto": "Salta le domande. Potrai rispondere più tardi dal menu.",
+      "campoMalattia": "Nome della malattia",
+      "campoAiuto": "Scrivi il nome che usa il tuo medico, poi tocca Invia.",
+      "invia": "Invia",
+      "regioniAiuto": "Elenco delle regioni. Scegline una, oppure Preferisco non dirlo.",
+      "chiama112": "Chiama il 112, numero per le emergenze",
+      "riepilogo": "Riepilogo delle tue risposte"
+    }
+  },
+  "dizionario": {
+    "sclerosi multipla": "multiple sclerosis",
+    "sclerosi laterale amiotrofica": "amyotrophic lateral sclerosis",
+    "sla": "amyotrophic lateral sclerosis",
+    "fibrosi cistica": "cystic fibrosis",
+    "emicrania": "migraine disorders",
+    "diabete": "diabetes mellitus",
+    "diabete di tipo 1": "type 1 diabetes mellitus",
+    "diabete di tipo 2": "type 2 diabetes mellitus",
+    "alzheimer": "alzheimer disease",
+    "parkinson": "parkinson disease",
+    "artrite reumatoide": "rheumatoid arthritis",
+    "psoriasi": "psoriasis",
+    "lupus": "systemic lupus erythematosus",
+    "morbo di crohn": "crohn disease",
+    "malattia di crohn": "crohn disease",
+    "colite ulcerosa": "ulcerative colitis",
+    "tumore al seno": "breast cancer",
+    "cancro al seno": "breast cancer",
+    "tumore del seno": "breast cancer",
+    "tumore al polmone": "lung cancer",
+    "cancro al polmone": "lung cancer",
+    "tumore del colon": "colorectal cancer",
+    "tumore al colon": "colorectal cancer",
+    "tumore alla prostata": "prostate cancer",
+    "leucemia": "leukemia",
+    "linfoma": "lymphoma",
+    "mieloma": "multiple myeloma",
+    "melanoma": "melanoma",
+    "epilessia": "epilepsy",
+    "asma": "asthma",
+    "bpco": "chronic obstructive pulmonary disease",
+    "insufficienza cardiaca": "heart failure",
+    "scompenso cardiaco": "heart failure",
+    "obesita": "obesity",
+    "depressione": "depressive disorder",
+    "schizofrenia": "schizophrenia",
+    "autismo": "autism spectrum disorder",
+    "distrofia muscolare": "muscular dystrophy",
+    "atrofia muscolare spinale": "spinal muscular atrophy",
+    "emofilia": "hemophilia",
+    "talassemia": "thalassemia",
+    "anemia falciforme": "sickle cell disease",
+    "vescica neurologica": "neurogenic bladder",
+    "endometriosi": "endometriosis",
+    "fibromialgia": "fibromyalgia",
+    "dermatite atopica": "atopic dermatitis",
+    "celiachia": "celiac disease",
+    "ictus": "stroke",
+    "glaucoma": "glaucoma",
+    "degenerazione maculare": "macular degeneration",
+    "hiv": "hiv infections",
+    "epatite b": "hepatitis b",
+    "epatite c": "hepatitis c",
+    "malattia renale cronica": "chronic kidney disease",
+    "insufficienza renale": "kidney failure"
+  },
+  "ai": {
+    "capisci": "Leggi la domanda e indica solo di quale malattia o disturbo parla. Non dare consigli, non fare diagnosi, non nominare farmaci né aziende.",
+    "capisciFormato": "Rispondi solo con un oggetto JSON con questi campi: \"malattia\" (il nome in italiano, come l'ha scritto la persona), \"inglese\" (il termine medico inglese standard usato da ClinicalTrials.gov, per esempio multiple sclerosis, migraine disorders, cystic fibrosis), \"ingleseGenerale\" (una categoria medica più generale, in inglese), \"italianoGenerale\" (la stessa categoria, in italiano semplice). Se la domanda non nomina una malattia, lascia i campi vuoti.",
+    "riformula": "Sei Tappa, la mascotte di un'app pubblica e gratuita che spiega la strada di una cura e gli studi clinici. Rispondi in italiano semplice, con al massimo tre frasi brevi, usando solo le informazioni della NOTA. Non fare diagnosi, non dire se una persona può entrare in uno studio, non consigliare farmaci, dosi o cambi di terapia, non nominare aziende né marchi, non scrivere numeri che non sono nella NOTA. Se la NOTA non basta, di' che non lo sai e suggerisci di chiedere al medico.",
+    "prefissoMalattia": "Vorrei sapere di questa malattia: "
+  },
+  "specialita": [
+    {
+      "parole": [
+        "detrusor",
+        "sfinter",
+        "vescica neurologica",
+        "midoll",
+        "paraple",
+        "tetraple"
+      ],
+      "codici": [
+        "43",
+        "28",
+        "75"
+      ]
+    },
+    {
+      "parole": [
+        "vescic",
+        "urinar",
+        "minzion",
+        "incontinen",
+        "prostat",
+        "urolog"
+      ],
+      "codici": [
+        "43"
+      ]
+    },
+    {
+      "parole": [
+        "sclerosi multipla",
+        "sclerosi laterale",
+        "sla",
+        "distrofia",
+        "atrofia muscolare",
+        "ictus"
+      ],
+      "codici": [
+        "32",
+        "75"
+      ]
+    },
+    {
+      "parole": [
+        "parkinson",
+        "alzheimer",
+        "epiless",
+        "emicrania",
+        "cefalea",
+        "neurolog",
+        "neuropat",
+        "demenz"
+      ],
+      "codici": [
+        "32"
+      ]
+    },
+    {
+      "parole": [
+        "leucemi",
+        "linfom",
+        "mielom",
+        "talassemi",
+        "emofili",
+        "anemia"
+      ],
+      "codici": [
+        "18"
+      ]
+    },
+    {
+      "parole": [
+        "tumor",
+        "cancro",
+        "carcinom",
+        "melanoma",
+        "sarcoma",
+        "neoplas"
+      ],
+      "codici": [
+        "64"
+      ]
+    },
+    {
+      "parole": [
+        "cuore",
+        "cardiac",
+        "scompenso",
+        "infarto",
+        "aritmi",
+        "cardiopat"
+      ],
+      "codici": [
+        "08"
+      ]
+    },
+    {
+      "parole": [
+        "fibrosi cistica",
+        "asma",
+        "bpco",
+        "polmon",
+        "respirator"
+      ],
+      "codici": [
+        "68"
+      ]
+    },
+    {
+      "parole": [
+        "crohn",
+        "colite",
+        "celiachi",
+        "fegato",
+        "cirrosi",
+        "intestin"
+      ],
+      "codici": [
+        "58"
+      ]
+    },
+    {
+      "parole": [
+        "hiv",
+        "epatite",
+        "infezion"
+      ],
+      "codici": [
+        "24"
+      ]
+    },
+    {
+      "parole": [
+        "diabet",
+        "obesit",
+        "tiroid"
+      ],
+      "codici": [
+        "19"
+      ]
+    },
+    {
+      "parole": [
+        "artrite",
+        "lupus",
+        "fibromialgi",
+        "reumat",
+        "sclerodermi"
+      ],
+      "codici": [
+        "71"
+      ]
+    },
+    {
+      "parole": [
+        "psoriasi",
+        "dermatit",
+        "pelle"
+      ],
+      "codici": [
+        "52"
+      ]
+    },
+    {
+      "parole": [
+        "depression",
+        "schizofreni",
+        "bipolar"
+      ],
+      "codici": [
+        "40"
+      ]
+    },
+    {
+      "parole": [
+        "rene",
+        "renale",
+        "nefr",
+        "dialisi"
+      ],
+      "codici": [
+        "29"
+      ]
+    },
+    {
+      "parole": [
+        "glaucoma",
+        "macul",
+        "retin",
+        "cataratt"
+      ],
+      "codici": [
+        "34"
+      ]
+    },
+    {
+      "parole": [
+        "autism"
+      ],
+      "codici": [
+        "33"
+      ]
+    },
+    {
+      "parole": [
+        "endometriosi",
+        "utero",
+        "ovai"
+      ],
+      "codici": [
+        "37"
+      ]
+    },
+    {
+      "parole": [
+        "osteopor",
+        "artrosi",
+        "frattur"
+      ],
+      "codici": [
+        "36"
+      ]
+    }
+  ],
+  "dove": {
+    "titolo": "Dove ci si cura in Italia",
+    "reparti": "Di solito se ne occupano i reparti di {specialita}.",
+    "riga": "{specialita}: {n} ospedali in {regione}, a {comuni}. In Italia {tot}.",
+    "rigaNessuno": "{specialita}: nessuno in {regione}. I più vicini: {altre}.",
+    "rigaItalia": "{specialita}: {tot} ospedali in Italia.",
+    "senzaRegione": "Dimmi in che regione vivi e ti dico dove sono i più vicini.",
+    "nonSo": "Non so ancora quale reparto se ne occupa: chiedilo al tuo medico.",
+    "medico": "Quale centro e quale cura fanno per te lo decide il tuo medico.",
+    "fonte": {
+      "nome": "Ministero della Salute, posti letto per ospedale e disciplina, 2023",
+      "url": "https://www.dati.salute.gov.it/it/dataset/posti-letto-stabilimento-ospedaliero-e-disciplina-2023/"
+    }
+  },
+  "trattamenti": {
+    "titolo": "Cure autorizzate",
+    "trovati": "In Europa ci sono {n} medicinali autorizzati che hanno «{malattia}» tra le indicazioni.",
+    "italia": "In Italia {it} sono in commercio, e {ssn} sono nelle liste dei farmaci pagati dal Servizio sanitario (fascia A o H).",
+    "nessuno": "In Europa non risultano medicinali autorizzati con «{malattia}» tra le indicazioni. Con il tuo medico si possono valutare le altre strade previste dalla legge: studi clinici, uso compassionevole, legge 648.",
+    "senzaTermine": "Per sapere se ci sono cure autorizzate mi serve il nome medico della malattia: chiedilo al tuo medico.",
+    "limite": "Conto i medicinali autorizzati in tutta Europa: quelli autorizzati solo in Italia non hanno le indicazioni nei dati aperti.",
+    "medico": "Quale cura fa per te lo decide il tuo medico.",
+    "fonti": [
+      {
+        "nome": "Agenzia europea per i medicinali (EMA), medicinali autorizzati",
+        "url": "https://www.ema.europa.eu/en/medicines/download-medicine-data"
+      },
+      {
+        "nome": "AIFA, medicinali autorizzati e liste di fascia A e H",
+        "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+      }
+    ]
+  }
 }
