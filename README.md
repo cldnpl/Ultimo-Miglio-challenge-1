@@ -20,7 +20,7 @@ dell'evento: lo mostriamo solo se gli organizzatori lo permettono, altrimenti si
 | [`run/brief.md`](run/brief.md) | La scheda del giorno, da completare al briefing delle 9:00 |
 | [`prototipo/`](prototipo/README.md) | Il prototipo tecnico: app iPhone, app Android, contenuti condivisi e i loro test |
 
-*English: the only branch of the «Ultimo Miglio» challenge: preparation, plan and a first technical prototype
+*English: the repository of the «Ultimo Miglio» challenge: preparation, plan and a first technical prototype
 (`prototipo/`), written before the event and shown only if the organisers allow it (event FAQ). The plan for 1 December
 is in [`docs/PLAN.md`](docs/PLAN.md), the rules in [`REGOLE-CHALLENGE.md`](REGOLE-CHALLENGE.md).*
 

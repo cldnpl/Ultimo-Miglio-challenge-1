@@ -1,8 +1,7 @@
 # Ultimo Miglio: notes for Claude Code and the team
 
-Branch `ultimo-miglio`: the team's project for the challenge «Ultimo Miglio: la cura a portata di mano» (The Beautiful
-Hack 2026, hackathon «Cure più veloci e sicure», 1 December 2026, Rome). **It is the only branch of this project: everything for this challenge lives here.** It has its own history and shares no commit
-with `main`, where FarmacoSicuro (the other challenge) lives. Never merge one into the other; never copy code from `main`.
+Repository [`cldnpl/Ultimo-Miglio-challenge-1`](https://github.com/cldnpl/Ultimo-Miglio-challenge-1): the team's project for the challenge «Ultimo Miglio: la cura a portata di mano» (The Beautiful
+Hack 2026, hackathon «Cure più veloci e sicure», 1 December 2026, Rome). **Everything for this challenge lives here, on `main`.** FarmacoSicuro (the other challenge) lives in another repository: never copy code from it.
 
 ## Rule no. 0: the event FAQ on code written before the hackathon
 Event FAQ: «Il progetto vero e proprio però nasce durante l'hackathon, quindi non puoi presentare codice o prototipi
@@ -35,5 +34,4 @@ Read it before you start. The five most likely to bite here:
 - The plan for the day: [`docs/PLAN.md`](docs/PLAN.md). The challenge, verbatim: [`docs/CHALLENGE.md`](docs/CHALLENGE.md).
 - User-facing text in plain Italian with short sentences; team documents in English (part of the team doesn't read Italian).
 - Never write the promoter's or the partners' names anywhere in the repository (rule 2), team notes included.
-- Commits carry no AI co-author or «Generated with» lines. Add files by path, never with `git add -A`: a clone that was
-  on `main` still holds FarmacoSicuro's untracked build folders.
+- Commits carry no AI co-author or «Generated with» lines. Add files by path; build folders (`build/`, `.gradle/`, Xcode derived data) stay out of git.

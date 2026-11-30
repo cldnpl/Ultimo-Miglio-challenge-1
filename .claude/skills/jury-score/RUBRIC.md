@@ -66,7 +66,7 @@ Official text (verbatim) with what each rule means for this project: [`REGOLE-CH
 
 Plus three delivery rules from the event: a **working prototype shown live** (E1), a **pitch and video** (E2), and
 code **built during the hackathon** (E3: the `prototipo/` folder predates the event and is
-shown only if the organisers allow it; no code from `main`).
+shown only if the organisers allow it; no code from FarmacoSicuro).
 
 ---
 

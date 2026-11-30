@@ -1,6 +1,6 @@
 # Prossima Fermata: the Android prototype
 
-The Android half of the prototype described in [`../README.md`](../README.md) (branch `ultimo-miglio`): Tappa, the
+The Android half of the prototype described in [`../README.md`](../README.md) (repository `cldnpl/Ultimo-Miglio-challenge-1`): Tappa, the
 mascot, says where a new therapy is in four steps, follows it in an **Android 16 Live Update**, and answers questions
 in «Chiedi a Tappa». Everything Tappa says comes from [`../shared/contenuti.json`](../shared/contenuti.json), the file
 the iOS app reads too. The therapy is an example with test data («esempiomab»), and the screen says so.

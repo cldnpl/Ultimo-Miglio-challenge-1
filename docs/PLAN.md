@@ -6,7 +6,7 @@ the 9:00 briefing (`/day-kickoff`). The challenge, verbatim: [`CHALLENGE.md`](CH
 
 ## Ground rules for the day
 - **The event FAQ on earlier code.** A technical prototype exists (`prototipo/`, 30 November): ask the organisers at
-  9:00 whether it can be shown; if not, rebuild what we show during the day. Never copy code from `main` (FarmacoSicuro,
+  9:00 whether it can be shown; if not, rebuild what we show during the day. Never copy code from FarmacoSicuro (another repository,
   built before the event).
 - **The 10 rules are the gate:** one broken rule and the project isn't evaluated. The five that bite here: sponsors
   and brands (2), eligibility (7), the doctor in every flow (8), legal routes only (4), open or synthetic data (10).
@@ -186,4 +186,4 @@ needs a brand to explain.
 | «Recruiting» no longer true | the site's own status, the registry update date on screen, «conferma con il centro, attraverso il medico» |
 | Running out of time | template cards first: the whole flow works by 11:30 |
 | No network at the venue | the offline snapshot; the backup video |
-| Code written before the event (`prototipo/`, and `main`) | ask the organisers at 9:00; if `prototipo/` is not allowed, rebuild it during the day and submit from a new public repository with only the day's history; otherwise make this branch the default and update the URL in the `LICENSE` notice. Decide with the lead before 15:00 |
+| Code written before the event (`prototipo/`) | ask the organisers at 9:00; if `prototipo/` is not allowed, rebuild it during the day; the repository is already public. Decide with the lead before 15:00 |
