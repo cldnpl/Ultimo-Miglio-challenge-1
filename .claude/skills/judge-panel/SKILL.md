@@ -9,13 +9,13 @@ From Roman's Bolzano judges, Naples' R0→R3 (4.8 → 7.7 → 1st place), and Tu
 
 ## Rules
 - **The official criteria and anchors:** `.claude/skills/jury-score/RUBRIC.md`. The challenge: `docs/CHALLENGE.md`; its 10 rules: `REGOLE-CHALLENGE.md`. A broken rule means the organisers don't evaluate the project.
-- **Real artefacts only:** phone-size screenshots of the running app (search, trial card, doctor sheet and QR, the other parts), the video, the slides, the README, the sources and numbers, the rules check (the gate output, or the manual pass). Never our description of them.
+- **Real artefacts only:** phone-size screenshots of the running app (La tua cura, the Live Activity and Live Update on the lock screen, «Chiedi a Tappa», the registry search), the video, the slides, the README, the sources and numbers, the rules check (the gate output, or the manual pass). Never our description of them.
 - **Blind:** no team or author names in the packet (`run/packets/<round>/`).
 - **Case against first, then the score.** Strict about evidence, never hostile in tone: confident beats defensive; never reward disclaimers.
 - **The real promoter's and jury's words outrank every simulated judge.**
 
 ## Steps
-1. Packet: the rules check, phone-size screenshots (`demo-tester` takes them), video link, slides, README, `docs/PITCH.md`, `docs/DEMO.md`.
+1. Packet: the rules check, phone-size screenshots of both apps (simulator, emulator or real phones), video link, slides, README, `docs/PITCH.md`, `docs/DEMO.md`.
 2. Spawn in parallel:
    - `juror` A, a regulatory and medical-affairs expert (clinical trials, patient access): **Attinenza** (the 10 rules, legal risk) and **Impatto**;
    - `juror` B, a Codemotion juror: **Qualità tecnica** and **Presentazione** (clarity, completeness, use of AI);

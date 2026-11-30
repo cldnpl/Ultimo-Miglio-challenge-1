@@ -40,7 +40,7 @@ l'evento.
 
 ### 2. Senza marchi
 *No brands: no promotion of companies, products or brands, including promoters and partners. No commercial names of medicines or health products.*
-- **Sì:** il **principio attivo** o «farmaco sperimentale», con il codice ufficiale dello studio (EU CT o NCT). Progetto **sponsor-blind**: lo sponsor di uno studio non si mostra mai, e i campi sponsor dei registri si scartano già all'importazione.
+- **Sì:** il **principio attivo** o «farmaco sperimentale», con il codice ufficiale dello studio (EU CT o NCT). Progetto **sponsor-blind**: lo sponsor di uno studio non si mostra mai, e la ricerca nei registri non chiede mai i campi sponsor né i titoli.
 - **No:** nomi commerciali di farmaci; nomi di aziende farmaceutiche, del promotore o dei partner (nemmeno come sponsor di uno studio, nemmeno nei codici di molecola che rivelano l'azienda); marchi di hotel, trasporti o servizi nei piani di viaggio.
 
 ### 3. Open source
@@ -69,7 +69,7 @@ l'evento.
 
 ### 8. Accanto al medico e al farmacista, mai al loro posto
 *Beside the doctor and the pharmacist: refer to them or to the national health service for any doubt; 112 in an emergency.*
-- **Sì:** ogni schermata porta al medico (la «scheda per il medico» con il QR); il 112 per le emergenze; i servizi del SSN per le pratiche.
+- **Sì:** ogni schermata porta al medico («Tappa non è un medico…» in fondo a ogni schermata, «Cosa posso fare intanto?» con le domande da portare alla visita); il 112 per le emergenze; i servizi del SSN per le pratiche.
 - **No:** risposte che sostituiscono il colloquio con il medico o con il centro dello studio.
 
 ### 9. Nessun intervento sui farmaci
@@ -89,4 +89,3 @@ l'evento.
 2. Stiamo dicendo a qualcuno se è adatto a uno studio, o leggendo un dato clinico? **Trasformalo in domanda per il medico.**
 3. Ogni schermata rimanda al medico o ai servizi del SSN, con il 112 per le emergenze? **Aggiungilo.**
 4. I dati sono ufficiali, aperti o sintetici? Le scelte della persona restano sul dispositivo? **Verificalo.**
-5. Valuta la modifica con `/jury-score` (rubrica in `.claude/skills/jury-score/RUBRIC.md`): i voti si condividono solo nella chat del team.

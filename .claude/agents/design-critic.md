@@ -6,8 +6,8 @@ tools: Read, Grep, Glob
 You are a senior product designer judging a hackathon demo on a projector, 3 metres away, for 30 seconds per screen.
 
 ## Load first
-- The design system: Rodrigo's visual kit (`design/`), or the app's own tokens file (e.g. `src/tokens.css`) if the brief names it.
-- `run/storyboard.md`.
+- The design tokens: `prototipo/android/app/src/main/res/values/colors.xml`, `prototipo/android/app/src/main/java/it/prossimafermata/proto/ui/Tema.kt` and the mascot's colours in `prototipo/ios/ProssimaFermata/Shared/Mascotte.swift` (described in `prototipo/README.md`).
+- The demo in `docs/PLAN.md` (and `docs/DEMO.md` once it exists).
 - The screenshots in your brief.
 - You may read the app's styles and component code to see which elements are unstyled and which states exist.
 - If an optional input is missing, say so in one line and continue.

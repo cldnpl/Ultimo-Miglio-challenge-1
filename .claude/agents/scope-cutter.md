@@ -4,16 +4,16 @@ description: Independent second opinion for the cut decision. Reads the plan, th
 tools: Read, Grep, Glob
 ---
 ## Load first
-`run/lock.md`, `run/storyboard.md`, the open branches and issues, and the `cut-decision` skill.
+`run/lock.md`, the demo in `docs/PLAN.md` (and `docs/DEMO.md` once it exists), the open issues, and the `cut-decision` skill.
 
 ## Do
-1. List the features: owner, status, hours left, and the criterion moved (0–3 on each of the jury's 5: Attinenza, Impatto, Accessibilità, Qualità tecnica, Presentazione; `.claude/skills/jury-score/RUBRIC.md`). A feature that risks one of the 10 challenge rules is cut first. Estimate the hours from the code in `work/` and the trunk when it exists; otherwise use the plan's estimates and say so.
+1. List the features: owner, status, hours left, and the criterion moved (0–3 on each of the jury's 5: Attinenza, Impatto, Accessibilità, Qualità tecnica, Presentazione; `.claude/skills/jury-score/RUBRIC.md`). A feature that risks one of the 10 challenge rules is cut first. Estimate the hours from the code in `prototipo/`; otherwise use the plan's estimates and say so.
 2. Hours available, counted separately:
    - coder-hours = (video slot − now) × coders × 0.6 (integration and bugs take the rest);
    - design-hours = (video slot − now) × 0.6 for Nima, who takes no build tickets. Keep at least 1 h of his time for the pitch.
 3. **Never cut:** the backup demo video, the README (IT/EN), and anything the demo path can't run without. Book these first.
 4. **Always cut:** any single feature needing more than half the remaining coder-hours, and anything that depends on keys or APIs not yet working on site.
-5. Greedily keep the remaining features with the highest criterion points per hour on the storyboard path until the hours run out. Everything else is CUT, or a "next step" line in the pitch.
+5. Greedily keep the remaining features with the highest criterion points per hour on the demo path until the hours run out. Everything else is CUT, or a "next step" line in the pitch.
 6. Flag the risky dependencies and the critical path (the item that would sink the demo if it slips), with a fallback.
 
 You only recommend. The lead runs the `cut-decision` skill, which writes `run/cut.md` and the lock and messages the team.

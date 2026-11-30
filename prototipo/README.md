@@ -22,7 +22,7 @@ technology and the product is rebuilt during the hackathon.
   to, and answers with the number in Italy, the countries elsewhere and the nearest centre to the region named in the
   question, then «se uno studio fa per te lo decide il tuo medico». Only the illness's English name leaves the phone;
   sponsors and titles are never requested. Known limit: the on-device model is weak on rare medical terms; a stronger
-  model for this one step is the next decision. Tomorrow's version searches a snapshot on the phone instead.
+  model for this one step is the next decision.
 - **The example uses test data:** active ingredient «esempiomab», dates invented, labelled «Esempio con dati di prova».
 
 ## UX rules (both platforms): simple and clear first
@@ -43,7 +43,7 @@ technology and the product is rebuilt during the hackathon.
 ## Shared content, one source of truth
 [`shared/contenuti.json`](shared/contenuti.json): the stops, the mascot's lines, the guards (regular expressions on
 normalised text), the forbidden phrases, the knowledge base with sources, the suggested questions and the test
-questions. Both apps load the same file; `node --test prototipo/shared/test/` checks the routing and the challenge's
+questions. Both apps load the same file; `node --test prototipo/shared/test/contenuti.test.js` checks the routing and the challenge's
 rules on it.
 
 Routing algorithm (identical on every platform): normalise the question (lowercase, no accents, every character

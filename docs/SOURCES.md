@@ -15,32 +15,12 @@ folder; nothing here is product code. All numbers are from 30 November 2026.
 - **4,092** studies with overall status «recruiting» and a site in Italy (`query.locn=Italy&filter.overallStatus=RECRUITING`);
   **2,261** of them interventional (`query.term=AREA[StudyType]INTERVENTIONAL`); 4,673 including «not yet recruiting».
 - Each site has facility, city, **its own status** and **coordinates**: in a 50-study sample, 223 of 251 Italian sites
-  were recruiting and 248 had `geoPoint` (latitude and longitude), so the distance can be computed on the phone.
-- Fields we use: `NCTId`, secondary ids (EU CT and EudraCT numbers), `BriefTitle`, `Phase`, `Condition`,
-  `LocationFacility`, `LocationCity`, `LocationStatus`, `LocationGeoPoint`, `BriefSummary`, `EligibilityCriteria` (shown
-  as questions for the doctor, never matched against the person: rule 7).
-- **Dropped at import (rule 2):** `LeadSponsorName`, collaborators, sponsor contacts. Titles and summaries are filtered
-  for commercial medicine names and company drug codes.
-- Caveats: the text is in English, so it needs a plain-Italian rewrite with every sentence linked to its source. The
-  terms page did not render for us: read https://clinicaltrials.gov/about-site/terms-conditions in a browser on the day
-  and add the attribution it asks for.
-
-### CTIS, the EU Clinical Trials Information System (https://euclinicaltrials.eu/)
-- The official EU register (Regulation 536/2014). Search on the web, with a **CSV export per search** («Download
-  results»); no documented public API or bulk download. Sites per trial under «Locations and contact points».
-- Use: the EU CT number and link for each trial, and a cross-check of the Italian trials. Lay summaries not confirmed.
-
-### AIFA, clinical-trial open data (OsSC)
-- https://www.aifa.gov.it/sperimentazioni-cliniche → `https://drive.aifa.gov.it/farmaci/sc_approvate.zip` (also
-  `sc_concluse.zip`, `sc_non_approvate.zip`, `glossario_etichette.csv`). CSV separated by `;`, UTF-8.
-- `sc_approvate`: 12,105 rows (one per trial and site): **1,443 trials, 511 sites**, AIFA approvals from 2018-07-02
-  to **2024-10-01**; the file inside the ZIP is dated 3 January 2025. **Frozen since the move to CTIS: not usable for
-  «open now».** AIFA's own note: approval «non comporta che l'arruolamento sia al momento attivo sul territorio Nazionale».
-- Useful for: the illness in plain Italian (`CONDIZIONE_CLINICA`, filled for 1,407 trials), Italian titles,
-  therapeutic areas, sites by region (a vocabulary for the illness picker).
-- **Dropped (rule 2):** `PROMOTORE`, `CONTATTO_PROMOTORE`, `RICHIEDENTE`.
-- Licence: AIFA's open data are CC BY 4.0, «con l'obbligo di citare la fonte» (https://www.aifa.gov.it/open-data); that
-  page does not name these files explicitly.
+  were recruiting and 248 had `geoPoint` (latitude and longitude), so Tappa can name the nearest centre on the phone.
+- Fields Tappa requests (iOS, «C'è una cura per…?»): `NCTId`, `LocationCountry`, `LocationCity`, `LocationStatus` and
+  `LocationGeoPoint`, with `filter.overallStatus=RECRUITING|NOT_YET_RECRUITING`. Never sponsors, titles, summaries or
+  eligibility criteria (rules 2 and 7).
+- Caveat: the terms page did not render for us: read https://clinicaltrials.gov/about-site/terms-conditions in a
+  browser on the day and add the attribution it asks for.
 
 ## The stages of a new therapy (need 1)
 
@@ -53,7 +33,7 @@ folder; nothing here is product code. All numbers are from 30 November 2026.
 
 ### Gazzetta Ufficiale
 - AIFA's determinations (price and reimbursement, inclusion in the 648 list) are published there; the 648 lists link
-  each one. The dates of the «strada di una cura» come from these acts, always cited.
+  each one. The dates of a therapy's official stops in Tappa come from these acts, always cited.
 
 ### AIFA: the legal routes while waiting (need 2), always through the doctor
 | Route | What it is | Who asks | Source |
@@ -65,14 +45,6 @@ folder; nothing here is product code. All numbers are from 30 November 2026.
 
 Every row shown to people names the active ingredient only: check it before showing it (rule 2).
 
-## Centres and services (needs 2 and 3)
-- **Ministry of Health open data** (https://www.dati.salute.gov.it/): IODL 2.0 licence, CSV (some datasets also JSON or
-  XML). Hospitals, local health authorities (ASL), beds: pick the dataset on the day (the catalogue list did not
-  render for us).
-- **European Reference Networks** for rare diseases: «1,606 specialised centres located in 375 hospitals» (October
-  2025); ZIP files of members per country. «Individual patients cannot directly access ERNs»: the doctor refers them.
-- **OpenStreetMap** (ODbL) for maps and directions, with the attribution on screen.
-
 ## The wait for a new medicine (need 1, the pitch)
 EFPIA Patients W.A.I.T. Indicator 2025, an organisers' resource, read in full on 30 November:
 - Cohort: 168 innovative medicines with central EU marketing authorisation in 2021–2024, 36 countries, data correct to
@@ -83,11 +55,11 @@ EFPIA Patients W.A.I.T. Indicator 2025, an organisers' resource, read in full on
   Europe: 532 days (median), 597 days (mean), 45% available; oncology 598 days and orphan medicines 525 days (European
   medians, p. 27 and p. 36).
 - «Limited availability» in Italy: no reimbursement decision yet, but the medicine is dispensed «generally, via hospital
-  for a specific subpopulation, subject to medical advice», at no cost to the patient (appendix). «Cosa puoi fare
-  intanto, con il medico» explains these routes.
+  for a specific subpopulation, subject to medical advice», at no cost to the patient (appendix). «Cosa posso fare
+  intanto?» sends the person to the doctor for these routes.
 - Say «circa 393 giorni»: the challenge page writes «in media», the report gives a median.
 
-## The trials, measured (the map and the pitch)
+## The trials, measured (the pitch)
 From the registry data of 27 November 2026, computed on 30 November in a scratch folder (recompute on the day):
 - 2,228 interventional trials recruiting in Italy, with 7,269 recruiting sites; 1,098 trials (49%) with a company as
   lead sponsor; 622 with an EU CT number.
@@ -108,10 +80,10 @@ From the registry data of 27 November 2026, computed on 30 November in a scratch
 - Facts we use: phase 1 with healthy volunteers, «tra 20 e 80»; phase 2 with patients, «tra 100 e 200»; phase 3 with
   thousands; the placebo; informed consent explained by the doctor; the right to withdraw «in qualsiasi momento»;
   «Spesso sono i medici che informano i pazienti sull'esistenza di studi clinici»; the EU portal (CTIS) as a route.
-- We write «Che cos'è uno studio clinico» in our own words, with the link. The page lists companies among its
+- Tappa's answers on trials («Che cos'è uno studio clinico?») are in our own words, with the link. The page lists companies among its
   supporters: we link to it and never reproduce their names or logos (rule 2).
 
-## Legal channels and reporting: «Attenzione alle scorciatoie», the bridge to the sister challenge
+## Legal channels and reporting: «Posso comprarla online?», the bridge to the sister challenge
 - Ministry of Health, online sale of non-prescription medicines: online only medicines without a prescription, only
   from authorised pharmacies and parapharmacies, with the common EU logo linked to the Ministry's list.
 - D.Lgs. 17/2014: the falsified-medicines directive in Italian law (distance selling, measures against illegal sites).

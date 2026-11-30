@@ -1,12 +1,12 @@
 ---
 name: jury-score
-description: Scores the project on the Beautiful Hack jury's 5 criteria (Challenge fit/Attinenza, Impact/Impatto, Accessibility/Accessibilità, Technical quality/Qualità tecnica, Presentation/Presentazione), each 1–10 with the anchored RUBRIC.md in this folder, after the gate on the challenge's 10 rules. MANDATORY after every change to this repository (code, data, UI text, docs, pitch, demo) and before every commit or pull request. The score table goes ONLY in the chat, in English, never into the repository, a PR or the CI.
+description: Scores the project on the Beautiful Hack jury's 5 criteria (Challenge fit/Attinenza, Impact/Impatto, Accessibility/Accessibilità, Technical quality/Qualità tecnica, Presentation/Presentazione), each 1–10 with the anchored RUBRIC.md in this folder, after the gate on the challenge's 10 rules. Optional: run it only when someone asks for a score, not after every change or before every commit. The score table goes ONLY in the chat, in English, never into the repository, a PR or the CI.
 ---
 
 # /jury-score
 
-Project rule (CLAUDE.md): **every change is scored before it is committed**, on the five criteria the jury uses, with
-the same rubric for everyone. **The scores are for the team only:** show them in the chat; never write them into a
+**Optional, on request only** (CLAUDE.md): scores the project on the five criteria the jury uses, with the same rubric
+for everyone. **The scores are for the team only:** show them in the chat; never write them into a
 file of the repository, a commit message, a pull request or a CI log. The repository becomes public.
 
 ## 1. Gate (2 minutes)

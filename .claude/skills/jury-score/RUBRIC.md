@@ -4,8 +4,8 @@ Internal team tool. **Scores are shown in the chat only and are never written in
 requests or its CI logs (the repository becomes public at the end of the hackathon). What lives here is the method;
 the numbers stay with the team.
 
-Every change to the project is scored with this rubric (rule in [`CLAUDE.md`](../../../CLAUDE.md)): the five criteria
-the Beautiful Hack jury uses. Evaluation and prizes are the responsibility of Codemotion and Beautiful Minds; the
+`/jury-score` and `/judge-panel` score the project with this rubric when someone asks for it ([`CLAUDE.md`](../../../CLAUDE.md)):
+the five criteria the Beautiful Hack jury uses. Evaluation and prizes are the responsibility of Codemotion and Beautiful Minds; the
 challenge page says the promoter supports the initiative as a partner and takes no part in selection or evaluation.
 **No weights are published:** the five criteria count the same.
 
@@ -54,7 +54,7 @@ Official text (verbatim) with what each rule means for this project: [`REGOLE-CH
 | # | Rule (short) | What to check (by hand now, by the gate script once it is written) |
 |---|---|---|
 | R1 | Non-commercial: no ads, sales, brokering, marketing data | no ads, tracking, analytics, accounts or affiliate links; no patient «leads» for trial sponsors; no paid bookings |
-| R2 | No brands: no companies, promoter or partners; no commercial medicine names | none in the repository, the screens, the demo or the pitch; registry sponsor fields dropped at import; titles and summaries filtered for brand names and company drug codes; no medicine presented in a way that looks like promotion |
+| R2 | No brands: no companies, promoter or partners; no commercial medicine names | none in the repository, the screens, the demo or the pitch; registry sponsor fields, titles and summaries never requested or shown; no medicine presented in a way that looks like promotion |
 | R3 | Open source on GitHub, licence that excludes commercial use | `LICENSE` PolyForm Noncommercial, cited in the README; repository public before the submission |
 | R4 | Within the rules: never help get around the checks or obtain unauthorised medicines | only the official stages and the legal routes (trial, compassionate use, law 648/96, AIFA 5% fund), each through the doctor or the treating centre; no «how to get it sooner», no imports |
 | R5 | No shop window: no selling, recommending, «where to buy» or prices | no prices, no «where to buy», no ranking of therapies or centres |
@@ -162,8 +162,8 @@ The chosen challenge: **«Ultimo Miglio: la cura a portata di mano»**. It asks 
 **Look at**
 - P1. **Pitch** of at most 3 minutes (about 450 spoken words): a concrete hook, the person, the demo, how we know it
   works, the next step. Spoken Italian, no defensive lines. Script: `docs/PITCH.md`, written on the day.
-- P2. **Demo** live with a synthetic person and synthetic documents, a strong moment within 60 seconds (a juror scans
-  the doctor-sheet QR), a plan B ready. `docs/DEMO.md`, written on the day.
+- P2. **Demo** live with a synthetic person and synthetic documents, a strong moment within 60 seconds (Tappa moves
+  to the next step on the lock screen), a plan B ready. `docs/DEMO.md`, written on the day.
 - P3. **Video** of at most 90 seconds: the idea in the first 10 seconds, subtitles.
 - P4. **Materials:** a README understood in 30 seconds; every number traceable to its source and date; the same name and
   the same numbers everywhere; no «nome provvisorio» or TODO in sight.
@@ -185,9 +185,10 @@ The chosen challenge: **«Ultimo Miglio: la cura a portata di mano»**. It asks 
 The first prize, the **Codemotion Innovation Award**, goes to «il progetto più innovativo tra le due challenge». It has
 no definition: score it 1–10 separately, **outside the average**, answering one question: *what does this project do
 that existing services (the registries' search pages, information campaigns) don't?*
-Candidates for us: trials explained in plain Italian with every sentence traceable to the registry; sponsor-blind by
-construction; distance and filters on the phone, so nobody knows what you search; a doctor sheet whose QR carries the
-data itself; the stages of a therapy as a line with the official act at each stop.
+Candidates for us: the road of a new therapy as a parcel tracker on the lock screen (Live Activity, Live Update);
+safety guards that answer before anything else, with the same test questions passing on iOS, Android and Node; an
+on-device model that may only rephrase a sourced note and is checked; a registry search that never asks for sponsors
+or titles, so it is sponsor-blind by construction.
 
 ---
 

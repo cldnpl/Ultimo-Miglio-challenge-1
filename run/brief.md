@@ -23,7 +23,7 @@ video è richiesto e quanto deve durare.
    riscritto oggi?
 2. Studi «senza sponsor»: mostriamo il codice ufficiale dello studio e il principio attivo, mai l'azienda. Va bene?
 3. Oltre a CTIS e ai dati AIFA possiamo usare ClinicalTrials.gov, che è tra le vostre risorse utili?
-4. Nella «strada di una cura» possiamo mostrare, per principio attivo, un caso reale già concluso?
+4. Nel percorso di Tappa possiamo mostrare, per principio attivo, un caso reale già concluso? (Oggi è un esempio con dati di prova.)
 
 **Parole esatte del promotore (dal briefing):**
 -

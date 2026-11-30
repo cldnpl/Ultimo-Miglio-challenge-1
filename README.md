@@ -16,7 +16,7 @@ dell'evento: lo mostriamo solo se gli organizzatori lo permettono, altrimenti si
 | [`REGOLE-CHALLENGE.md`](REGOLE-CHALLENGE.md) | Le 10 regole della challenge (testo ufficiale) e cosa significano per noi. Da tenere a mente a ogni modifica |
 | [`docs/CHALLENGE.md`](docs/CHALLENGE.md) | La challenge parola per parola, i criteri della giuria, come pensiamo di rispondere |
 | [`docs/SOURCES.md`](docs/SOURCES.md) | Le fonti ufficiali verificate: cosa offrono, formato, licenza, aggiornamento, cosa scartiamo |
-| [`docs/PLAN.md`](docs/PLAN.md) | Il piano per il 1° dicembre, in inglese per tutta la squadra: prodotto, priorità, orari, ruoli, rischi |
+| [`docs/PLAN.md`](docs/PLAN.md) | Il piano per il 1° dicembre, in inglese per tutta la squadra: la soluzione (Tappa), orari, ruoli, rischi |
 | [`run/brief.md`](run/brief.md) | La scheda del giorno, da completare al briefing delle 9:00 |
 | [`prototipo/`](prototipo/README.md) | Il prototipo tecnico: app iPhone, app Android, contenuti condivisi e i loro test |
 
