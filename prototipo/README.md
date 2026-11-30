@@ -47,8 +47,11 @@ questions. Both apps load the same file; `node --test prototipo/shared/test/` ch
 rules on it.
 
 Routing algorithm (identical on every platform): normalise the question (lowercase, no accents, every character
-outside `a-z 0-9 % €` becomes a space, trimmed); the first guard whose pattern matches wins; otherwise the knowledge
-entry whose keywords (normalised the same way) appear most often in the question, ties to the first; otherwise «nonSo».
+outside `a-z 0-9 % €` becomes a space, trimmed); the first guard whose pattern matches wins; then the registry-search pattern (`ricerca`: «C'è una cura per…?»),
+which on iOS searches ClinicalTrials.gov live and on Android, offline for now, says where open trials are listed and
+marks the question «Domanda da portare al medico»; otherwise the knowledge entry whose keywords (normalised the same
+way) appear most often in the question, ties to the first; otherwise «nonSo». The same test questions run in Node
+(`prototipo/shared/test/`), in the iOS app (`-autotest YES`) and in the Android JVM tests.
 
 ## The mascot (same on both platforms)
 An original character: a small round metro car seen from the front. Body: rounded rectangle, teal `#0E7C66` with a

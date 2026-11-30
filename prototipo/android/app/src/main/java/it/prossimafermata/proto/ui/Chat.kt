@@ -1,0 +1,226 @@
+package it.prossimafermata.proto.ui
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Send
+import androidx.compose.material.icons.filled.Call
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilledIconButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.unit.dp
+import it.prossimafermata.proto.Azione
+import it.prossimafermata.proto.Instradatore
+import it.prossimafermata.proto.Messaggio
+import it.prossimafermata.proto.ProtoViewModel
+import it.prossimafermata.proto.R
+import it.prossimafermata.proto.Risposta
+
+/**
+ * «Chiedi a Tappa»: the greeting and big question buttons first, short answers from the official sources with the
+ * source in small text, the guards' actions (112, AIFA, a question for the doctor). One column, nothing sent anywhere.
+ */
+@Composable
+fun Chat(vm: ProtoViewModel, modifier: Modifier = Modifier) {
+    val c = vm.contenuti
+    var testo by rememberSaveable { mutableStateOf("") }
+    val lista = rememberLazyListState()
+    val chieste = vm.messaggi.mapNotNull { (it as? Messaggio.DallaPersona)?.testo }.toSet()
+    val proposte = c.suggerimenti.filter { it !in chieste }
+    val invia = { domanda: String ->
+        vm.chiedi(domanda)
+        testo = ""
+    }
+
+    // Items: title, greeting, the messages, the questions still to ask. After an answer, show it with its question.
+    LaunchedEffect(vm.messaggi.size) {
+        if (vm.messaggi.size >= 2) lista.animateScrollToItem(vm.messaggi.size)
+    }
+
+    Column(modifier.fillMaxSize()) {
+        LazyColumn(
+            state = lista,
+            modifier = Modifier.weight(1f).fillMaxWidth(),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            item { IntestazioneChat() }
+            item { BollaTappa(Risposta("saluto", c.mascotte.saluto), null, Umore.FESTA) }
+            items(vm.messaggi) { m ->
+                when (m) {
+                    is Messaggio.DallaPersona -> BollaPersona(m.testo)
+                    is Messaggio.DaTappa -> BollaTappa(
+                        m.risposta,
+                        m.domanda,
+                        if (m.risposta.id == Instradatore.NON_SO) Umore.PENSIERO else Umore.ATTESA,
+                    )
+                }
+            }
+            if (proposte.isNotEmpty()) item { Proposte(proposte, invia) }
+        }
+        CampoDomanda(testo, { testo = it }) { invia(testo) }
+    }
+}
+
+@Composable
+private fun IntestazioneChat() {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(stringResource(R.string.titolo_chat), style = MaterialTheme.typography.headlineMedium)
+        Surface(shape = RoundedCornerShape(50), color = Colori.TealTenue) {
+            Row(Modifier.padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Filled.CheckCircle, contentDescription = null, tint = Colori.Teal, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.width(6.dp))
+                Text(stringResource(R.string.badge_fonti), style = MaterialTheme.typography.labelMedium, color = Colori.TealScuro)
+            }
+        }
+    }
+}
+
+@Composable
+private fun BollaTappa(r: Risposta, domanda: String?, umore: Umore) {
+    val ctx = LocalContext.current
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
+        Mascotte(umore, Modifier.size(44.dp))
+        Spacer(Modifier.width(8.dp))
+        Surface(
+            shape = RoundedCornerShape(topStart = 4.dp, topEnd = 22.dp, bottomEnd = 22.dp, bottomStart = 22.dp),
+            color = if (r.azione == Azione.CHIAMA_112) Colori.RossoTenue else Color.White,
+            border = BorderStroke(1.dp, Colori.Bordo),
+            modifier = Modifier.weight(1f),
+        ) {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(r.testo, style = MaterialTheme.typography.bodyLarge)
+                when (r.azione) {
+                    Azione.CHIAMA_112 -> Button(
+                        onClick = { chiama112(ctx) },
+                        colors = ButtonDefaults.buttonColors(containerColor = Colori.Rosso),
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+                    ) {
+                        Icon(Icons.Filled.Call, contentDescription = null)
+                        Spacer(Modifier.width(8.dp))
+                        Text(stringResource(R.string.chiama_112), style = MaterialTheme.typography.labelLarge)
+                    }
+                    Azione.SEGNALA_AIFA -> r.fonte?.let { fonte ->
+                        OutlinedButton(
+                            onClick = { apriLink(ctx, fonte.url) },
+                            border = BorderStroke(1.5.dp, Colori.Teal),
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+                        ) {
+                            Text(stringResource(R.string.segnala_aifa), style = MaterialTheme.typography.labelLarge, color = Colori.TealScuro)
+                        }
+                    }
+                    Azione.DOMANDA_MEDICO -> if (domanda != null) NotaMedico(domanda)
+                    null -> Unit
+                }
+                r.fonte?.let { FonteLink(it) }
+            }
+        }
+    }
+}
+
+/** The eligibility question becomes a question for the doctor (rule 7). */
+@Composable
+private fun NotaMedico(domanda: String) {
+    Surface(shape = RoundedCornerShape(14.dp), color = Colori.TealTenue, modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(stringResource(R.string.domanda_medico), style = MaterialTheme.typography.titleMedium, color = Colori.TealScuro)
+            Text("«$domanda»", style = MaterialTheme.typography.bodyLarge)
+        }
+    }
+}
+
+@Composable
+private fun BollaPersona(testo: String) {
+    Row(Modifier.fillMaxWidth().padding(start = 56.dp), horizontalArrangement = Arrangement.End) {
+        Surface(shape = RoundedCornerShape(topStart = 22.dp, topEnd = 4.dp, bottomEnd = 22.dp, bottomStart = 22.dp), color = Colori.Teal) {
+            Text(
+                testo,
+                Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+                style = MaterialTheme.typography.bodyLarge,
+                color = Color.White,
+            )
+        }
+    }
+}
+
+/** The suggested questions as big full-width buttons. */
+@Composable
+private fun Proposte(proposte: List<String>, invia: (String) -> Unit) {
+    Column(Modifier.padding(top = 4.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        proposte.forEach { domanda ->
+            OutlinedButton(
+                onClick = { invia(domanda) },
+                modifier = Modifier.fillMaxWidth().heightIn(min = 58.dp),
+                shape = RoundedCornerShape(18.dp),
+                border = BorderStroke(1.5.dp, Colori.Teal),
+                colors = ButtonDefaults.outlinedButtonColors(containerColor = Color.White, contentColor = Colori.TealScuro),
+                contentPadding = PaddingValues(horizontal = 18.dp, vertical = 12.dp),
+            ) {
+                Text(domanda, Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
+            }
+        }
+    }
+}
+
+@Composable
+private fun CampoDomanda(testo: String, onCambia: (String) -> Unit, onInvia: () -> Unit) {
+    Surface(color = Color.White) {
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            OutlinedTextField(
+                value = testo,
+                onValueChange = onCambia,
+                modifier = Modifier.weight(1f),
+                placeholder = { Text(stringResource(R.string.scrivi), style = MaterialTheme.typography.bodyLarge) },
+                textStyle = MaterialTheme.typography.bodyLarge,
+                shape = RoundedCornerShape(24.dp),
+                maxLines = 4,
+                keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Send),
+                keyboardActions = KeyboardActions(onSend = { onInvia() }),
+            )
+            Spacer(Modifier.width(8.dp))
+            FilledIconButton(onClick = onInvia, enabled = testo.isNotBlank(), modifier = Modifier.size(56.dp)) {
+                Icon(Icons.AutoMirrored.Filled.Send, contentDescription = stringResource(R.string.invia))
+            }
+        }
+    }
+}
