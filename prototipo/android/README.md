@@ -37,6 +37,23 @@ the iOS app reads too. The therapy is an example with test data («esempiomab»)
 - **On every screen**, at the bottom: «Tappa non è un medico: per ogni dubbio chiedi al medico o al farmacista. In
   emergenza chiama il 112.» with a red «Chiama il 112» button (the dialer with 112 typed; the person still decides).
 
+## Accessibility (onboarding, as on iOS)
+- **TalkBack**, with the texts of `onboarding.accessibilita`: each bubble is one node («Tappa dice: …», «Hai risposto:
+  …»), Tappa's avatar is decorative, each new line of Tappa's is announced, questions are headings, «…» is «Tappa sta
+  scrivendo», the dots are one node whose state is «Benvenuto» or «Domanda n di 4», «Salta» explains itself as its
+  click label, the illness field has a label and a hint, the send icon is «Invia», the region grid and the 112 button
+  are described, the summary card is one sentence.
+- **Font size:** the app follows the system font scale (tested at 2.0); from 1.3 the regions are one per row and the
+  two confirm buttons stack. «Testo grande» (off for now) could only raise the minimum, never fix the size.
+- **Haptics:** a tick on every answer and on «Inizia» (CONFIRM, CLOCK_TICK before Android 11), REJECT when the
+  emergency guard fires; the system's haptics setting is respected.
+- **Reduce motion:** with animations off, Tappa does not bounce, «…» does not pulse and the chat does not scroll
+  with an animation.
+- **Touch targets** of at least 48 dp, source links included; every text colour passes AA (checked by
+  `AccessibilitaTest`): text and outlines #0B6A57, white on #0E7C66, the emergency button white on #B81C1C.
+- Debug check: `--ez a11yDump true --ei a11yDopo 3` logs every accessibility node (tag `A11y`), with the heading and
+  state that `uiautomator dump` does not show.
+
 ## The chatbot's routing
 `Instradatore.kt`, the same algorithm as the iOS app and `../shared/test/contenuti.test.js`: normalise the question
 (lowercase, no accents, everything outside `a-z 0-9 % €` becomes a space, trimmed); the first guard whose pattern
@@ -175,4 +192,4 @@ pharmacist, AIFA or the 112. The doctor and the 112 are on every screen and in t
 - `app/src/main/res/drawable/`: `tappa.xml` (the mascot for the notification and the launcher icon), `ic_notifica.xml`
   (small icon), the tab icons.
 - `app/src/test/java/it/prossimafermata/proto/`: `ProveTest.kt`, `LogicaTest.kt`, `OnboardingTest.kt`,
-  `RicercaTest.kt`, `DoveTest.kt`, `TrattamentiTest.kt`, `CoordinateTest.kt`; `app/src/test/resources/registro.json` (the registry fixture).
+  `RicercaTest.kt`, `DoveTest.kt`, `TrattamentiTest.kt`, `CoordinateTest.kt`, `AccessibilitaTest.kt`; `app/src/test/resources/registro.json` (the registry fixture).

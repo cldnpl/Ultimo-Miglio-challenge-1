@@ -86,8 +86,6 @@ class MainActivity : ComponentActivity() {
      * Compose updates these nodes only while an accessibility client is connected: run `adb shell uiautomator events`
      * at the same time.
      */
-    private var e2 = true
-
     private fun registraAccessibilita(secondi: Int) {
         if (applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE == 0) return
         Handler(Looper.getMainLooper()).postDelayed({
@@ -101,7 +99,6 @@ class MainActivity : ComponentActivity() {
                 val descrizione = n.contentDescription?.toString().orEmpty()
                 val stato = n.stateDescription?.toString().orEmpty()
                 val azioni = n.actionList.filter { it.label != null }.joinToString { "${it.id}:${it.label}" }
-                if (e2 && id < 120) android.util.Log.i("A11y", "raw id=$id class=${n.className} children=${n.childCount} desc=«$descrizione» text=«$testo»")
                 if (testo.isEmpty() && descrizione.isEmpty() && stato.isEmpty() && !n.isHeading && azioni.isEmpty()) continue
                 android.util.Log.i("A11y", "id=$id heading=${n.isHeading} text=«$testo» desc=«$descrizione» state=«$stato» " +
                     "clickable=${n.isClickable} hint=«${n.hintText ?: ""}» labels=[$azioni]")

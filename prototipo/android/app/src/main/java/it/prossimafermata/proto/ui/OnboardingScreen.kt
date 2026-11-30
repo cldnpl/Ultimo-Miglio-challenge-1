@@ -578,8 +578,10 @@ private fun CampoMalattia(o: DatiOnboarding, c: Copione) {
         OutlinedTextField(
             value = testo,
             onValueChange = { testo = it },
-            modifier = Modifier.weight(1f).semantics { contentDescription = a.campoAiuto },
+            modifier = Modifier.weight(1f),
+            // The label names the field; the supporting text is the hint, read by TalkBack as part of the field.
             label = { Text(a.campoMalattia) },
+            supportingText = { Text(a.campoAiuto, style = MaterialTheme.typography.bodySmall, color = Colori.TestoTenue) },
             placeholder = { Text(domanda.aiuto.orEmpty(), style = MaterialTheme.typography.bodyMedium) },
             textStyle = MaterialTheme.typography.bodyLarge,
             shape = RoundedCornerShape(20.dp),
