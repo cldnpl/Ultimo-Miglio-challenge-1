@@ -1,9 +1,9 @@
 # Prototype: Tappa, the mascot that tracks the road of a cure (iOS Live Activity, Android Live Update, chatbot)
 
 **Status: a technical spike written on 30 November 2026, before the event.** The event FAQ says «non puoi presentare
-codice o prototipi sviluppati prima». This branch (`prototipo-mascotte`) is kept apart from `ultimo-miglio` and `main`:
-it is shown or reused **only if the organisers confirm it is allowed** (answer in `run/lock.md`); otherwise it stays a
-test of the technology and the product is rebuilt during the hackathon.
+codice o prototipi sviluppati prima». It lives in this folder of the challenge's only branch, `ultimo-miglio`, and is shown or
+reused **only if the organisers confirm it is allowed** (answer in `run/lock.md`); otherwise it stays a test of the
+technology and the product is rebuilt during the hackathon.
 
 ## What it does
 - **«Tappa», the mascot**, tells you where a new therapy is, like a parcel tracker, in four steps: **Studi → Europa →

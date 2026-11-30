@@ -10,8 +10,7 @@ the same rubric for everyone. **The scores are for the team only:** show them in
 file of the repository, a commit message, a pull request or a CI log. The repository becomes public.
 
 ## 1. Gate (2 minutes)
-This branch has no gate script yet: it is code, and code is written only after the opening on 1 December 2026 at 9:00
-(event FAQ; `docs/PLAN.md` puts it in the first hour). Until then the gate is a manual pass:
+There is no gate script yet (`docs/PLAN.md` puts it in the first hour of the event). Until then the gate is a manual pass:
 - go through the R1–R10 table in [RUBRIC.md](RUBRIC.md) on the changed files, with the official text and the
   «Prima di ogni modifica» checklist in [`REGOLE-CHALLENGE.md`](../../../REGOLE-CHALLENGE.md), plus E1–E3;
 - say ✅ or ❌ for each rule in the chat. Any ❌ means the organisers would not evaluate the project: **stop, fix it,

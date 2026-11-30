@@ -40,8 +40,8 @@ pitch, before each judge round) use `/judge-panel`: three `juror` agents read on
 and the **median** counts.
 
 **Scoring rules.**
-- Score what exists and works, not what is planned. A feature nobody has seen working scores as absent. Before the
-  event opens there is no product, by rule: Accessibility and Technical quality are 1.
+- Score what exists and works, not what is planned. A feature nobody has seen working scores as absent. The pre-event
+  prototype (`prototipo/`) counts only if the organisers allow it (E3).
 - The real promoter's and the real jury's words (`run/stand/`) outrank any simulated judge.
 - Never reward a disclaimer: a weakness is answered by a mechanism, not an apology.
 
@@ -65,8 +65,8 @@ Official text (verbatim) with what each rule means for this project: [`REGOLE-CH
 | R10 | Open or synthetic data, no real health data | official open data with attribution; no real health data, not even in tests; no keys in the repository; the person's choices stay on the device |
 
 Plus three delivery rules from the event: a **working prototype shown live** (E1), a **pitch and video** (E2), and
-code **built during the hackathon** (E3: on this branch the first code commit comes after the opening on 1 December
-2026 at 9:00; no code from `main`).
+code **built during the hackathon** (E3: the `prototipo/` folder predates the event and is
+shown only if the organisers allow it; no code from `main`).
 
 ---
 

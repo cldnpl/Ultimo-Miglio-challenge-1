@@ -18,8 +18,9 @@ video è richiesto e quanto deve durare.
 **pubblico** con licenza non commerciale a fine giornata · video (citato nei criteri, formato non pubblicato).
 
 **Da chiarire subito con gli organizzatori** (le risposte vanno in `run/lock.md`):
-1. FAQ «non puoi presentare codice o prototipi sviluppati prima»: prima di oggi abbiamo solo studiato il tema e
-   preparato fonti, regole e piano, senza codice. Va bene?
+1. FAQ «non puoi presentare codice o prototipi sviluppati prima»: prima di oggi abbiamo studiato il tema, preparato
+   fonti, regole e piano, e scritto un piccolo prototipo tecnico (cartella `prototipo/`). Possiamo mostrarlo, o va
+   riscritto oggi?
 2. Studi «senza sponsor»: mostriamo il codice ufficiale dello studio e il principio attivo, mai l'azienda. Va bene?
 3. Oltre a CTIS e ai dati AIFA possiamo usare ClinicalTrials.gov, che è tra le vostre risorse utili?
 4. Nella «strada di una cura» possiamo mostrare, per principio attivo, un caso reale già concluso?

@@ -1,14 +1,14 @@
 # Ultimo Miglio: notes for Claude Code and the team
 
 Branch `ultimo-miglio`: the team's project for the challenge «Ultimo Miglio: la cura a portata di mano» (The Beautiful
-Hack 2026, hackathon «Cure più veloci e sicure», 1 December 2026, Rome). It has its own history and shares no commit
+Hack 2026, hackathon «Cure più veloci e sicure», 1 December 2026, Rome). **It is the only branch of this project: everything for this challenge lives here.** It has its own history and shares no commit
 with `main`, where FarmacoSicuro (the other challenge) lives. Never merge one into the other; never copy code from `main`.
 
-## Rule no. 0: no product code before the event opens
+## Rule no. 0: the event FAQ on code written before the hackathon
 Event FAQ: «Il progetto vero e proprio però nasce durante l'hackathon, quindi non puoi presentare codice o prototipi
-sviluppati prima». Until the opening on **1 December 2026 at 9:00**, this branch takes only study and preparation:
-sources, rules, plan, personas, synthetic examples, the pitch outline. No app code, no data scripts, no prototypes, no
-mockups. Exploring data in a scratch folder outside the repository is fine; committing it is not.
+sviluppati prima». The prototype in `prototipo/` was written on 30 November 2026, before the event, by the team's
+choice. Ask the organisers at 9:00 whether it can be shown (`run/brief.md`, question 1) and write the answer in
+`run/lock.md`. If the answer is no, it stays a technical test and what is shown is rewritten during the event.
 
 ## Rule no. 1: every change is scored
 After every change (code, data, UI text, docs, pitch, demo) and before every commit, run `/jury-score`

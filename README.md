@@ -6,9 +6,10 @@ Progetto per The Beautiful Hack 2026, hackathon «Cure più veloci e sicure» (1
 > «Leggi, procedure e gare non si cambiano in una giornata. Si può cambiare, invece, il modo in cui le informazioni
 > arrivano alle persone e quanto è faticoso il percorso per chi si cura.» (testo della challenge)
 
-**Stato al 30 novembre 2026: preparazione.** La FAQ dell'evento dice: «non puoi presentare codice o prototipi
-sviluppati prima». Per questo oggi qui ci sono solo lo studio del tema, le fonti verificate, le regole e il piano.
-**Il codice nasce il 1° dicembre, dopo l'apertura delle 9:00**, e la storia di questo branch lo dimostra.
+**Stato al 30 novembre 2026: preparazione e un primo prototipo tecnico** (cartella [`prototipo/`](prototipo/)): la
+mascotte Tappa che dice a che punto è una cura, la Live Activity su iPhone e una chat che cerca gli studi clinici aperti.
+La FAQ dell'evento dice: «non puoi presentare codice o prototipi sviluppati prima». Il prototipo è stato scritto prima
+dell'evento: lo mostriamo solo se gli organizzatori lo permettono, altrimenti si riscrive durante l'hackathon.
 
 | Documento | Cosa contiene |
 |---|---|
@@ -17,9 +18,11 @@ sviluppati prima». Per questo oggi qui ci sono solo lo studio del tema, le font
 | [`docs/SOURCES.md`](docs/SOURCES.md) | Le fonti ufficiali verificate: cosa offrono, formato, licenza, aggiornamento, cosa scartiamo |
 | [`docs/PLAN.md`](docs/PLAN.md) | Il piano per il 1° dicembre, in inglese per tutta la squadra: prodotto, priorità, orari, ruoli, rischi |
 | [`run/brief.md`](run/brief.md) | La scheda del giorno, da completare al briefing delle 9:00 |
+| [`prototipo/`](prototipo/README.md) | Il prototipo tecnico: app iPhone, app Android, contenuti condivisi e i loro test |
 
-*English: preparation branch for the «Ultimo Miglio» challenge. No product code before the event opens (event FAQ).
-The plan for 1 December is in [`docs/PLAN.md`](docs/PLAN.md), the rules in [`REGOLE-CHALLENGE.md`](REGOLE-CHALLENGE.md).*
+*English: the only branch of the «Ultimo Miglio» challenge: preparation, plan and a first technical prototype
+(`prototipo/`), written before the event and shown only if the organisers allow it (event FAQ). The plan for 1 December
+is in [`docs/PLAN.md`](docs/PLAN.md), the rules in [`REGOLE-CHALLENGE.md`](REGOLE-CHALLENGE.md).*
 
 ## Licenza
 [PolyForm Noncommercial 1.0.0](LICENSE): uso commerciale escluso (regola 3). I dati restano dei loro titolari, con la

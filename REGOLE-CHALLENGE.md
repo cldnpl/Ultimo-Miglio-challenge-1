@@ -10,8 +10,9 @@ request. Prima di ogni modifica rileggile.
 it means for «Ultimo Miglio» while developing. A project that breaks one of them is not evaluated.*
 
 **Più una regola dell'evento (FAQ):** «Il progetto vero e proprio però nasce durante l'hackathon, quindi non puoi
-presentare codice o prototipi sviluppati prima.» Prima del 1° dicembre in questo branch si studia il tema e si
-preparano fonti, regole e piano: **niente codice del prodotto**.
+presentare codice o prototipi sviluppati prima.» Il prototipo in `prototipo/` è stato scritto prima del 1° dicembre:
+**si mostra solo se gli organizzatori lo permettono** (risposta in `run/lock.md`); altrimenti si riscrive durante
+l'evento.
 
 ---
 
